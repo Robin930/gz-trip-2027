@@ -7,13 +7,14 @@
   <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     :root {
-      --bg: #f6f7f9;
+      color-scheme: light;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --secondary: #f1f3f6;
-      --accent: #e8f0fe;
-      --border: #e2e6ec;
-      --fg: #181c23;
-      --muted: #5d6675;
+      --secondary: #f1f4f8;
+      --accent: #ebf2ff;
+      --border: #e2e7ef;
+      --fg: #141923;
+      --muted: #5a6475;
       --primary: #2563eb;
       --primary-fg: #ffffff;
       --link: #1d4ed8;
@@ -22,16 +23,17 @@
       --chart-3: #059669;
       --chart-4: #d97706;
       --chart-5: #9333ea;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     html.dark {
-      --bg: #0f131a;
-      --card: #171c26;
-      --secondary: #1f2633;
-      --accent: #1e2d4a;
-      --border: #2a3344;
-      --fg: #eef2f7;
-      --muted: #98a4b8;
+      color-scheme: dark;
+      --bg: #0d1118;
+      --card: #151b26;
+      --secondary: #1d2534;
+      --accent: #1d2e4d;
+      --border: #283246;
+      --fg: #eef2f8;
+      --muted: #94a2b8;
       --primary: #3b82f6;
       --primary-fg: #ffffff;
       --link: #60a5fa;
@@ -40,7 +42,7 @@
       --chart-3: #34d399;
       --chart-4: #fbbf24;
       --chart-5: #c084fc;
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
     }
 
     * { box-sizing: border-box; }
@@ -137,7 +139,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 500;
@@ -147,13 +149,47 @@
       cursor: pointer;
       white-space: nowrap;
       text-decoration: none;
-      transition: opacity 0.15s, background 0.15s;
+      transition: transform 0.12s ease, opacity 0.15s, background 0.15s, border-color 0.15s;
     }
-    .btn:hover { opacity: 0.86; }
+    .btn:hover { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: var(--primary);
       color: var(--primary-fg);
       border-color: var(--primary);
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
     }
     .btn-icon { width: 30px; height: 28px; padding: 0; font-weight: 700; }
     .link-btn {
@@ -175,12 +211,19 @@
       gap: 12px;
       min-width: 0;
     }
+    .hero-card {
+      background: linear-gradient(180deg, var(--accent) 0%, var(--card) 92px);
+    }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
+    }
+    .header-actions .btn, .header-actions .badge {
+      padding: 5px 9px;
+      font-size: 12px;
     }
     @media (min-width: 920px) {
       .header-top {
@@ -189,28 +232,29 @@
         justify-content: space-between;
         gap: 16px;
       }
-      .header-actions { justify-content: flex-end; }
+      .header-actions { justify-content: flex-end; gap: 8px; }
     }
 
     .req-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding-top: 12px;
-      margin-top: 12px;
+      gap: 7px;
+      padding-top: 11px;
+      margin-top: 11px;
       border-top: 1px solid var(--border);
     }
-    @media (min-width: 680px) { .req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 680px) { .req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
     @media (min-width: 1100px) { .req-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     .req-box {
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 10px;
       background: var(--secondary);
       border: 1px solid var(--border);
       font-size: 12px;
       min-width: 0;
+      line-height: 1.38;
     }
-    .req-box strong { display: block; margin-bottom: 2px; }
+    .req-box strong { display: block; margin-bottom: 1px; font-size: 12px; }
 
     /* Controls Bar (Day Tabs + Toggle Options) */
     .controls-bar {
@@ -242,25 +286,18 @@
       }
     }
 
-    /* Scrollbar hide — wrap cleanly on >= 560px so tabs aren't cut off on narrow desktop */
+    /* Wrap cleanly on ALL widths so Day 3/Day 4 tabs are never hidden off-screen */
     .scroll-strip {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       width: 100%;
       max-width: 100%;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      flex-wrap: wrap;
     }
-    .scroll-strip::-webkit-scrollbar { display: none; }
-    .scroll-strip .btn { flex-shrink: 0; }
-    @media (min-width: 560px) {
-      .scroll-strip {
-        flex-wrap: wrap;
-        overflow-x: visible;
-        width: auto;
-      }
+    .scroll-strip .btn { flex-shrink: 0; padding: 5px 10px; }
+    @media (min-width: 980px) {
+      .scroll-strip { width: auto; }
     }
 
     /* Main Map + Sidebar Grid */
@@ -314,6 +351,16 @@
     html.dark #leaflet-map .leaflet-tile-pane {
       filter: brightness(0.84) contrast(1.06) saturate(0.92);
     }
+    html.dark .leaflet-bar a,
+    html.dark .leaflet-bar a:hover {
+      background-color: var(--card) !important;
+      color: var(--fg) !important;
+      border-bottom-color: var(--border) !important;
+    }
+    html.dark .leaflet-bar {
+      border-color: var(--border) !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+    }
     .custom-pin-wrap {
       background: transparent !important;
       border: none !important;
@@ -323,53 +370,61 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       font-size: 12px;
       font-weight: 700;
       color: #ffffff;
       border: 2.5px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.34);
       transition: transform 0.15s ease;
     }
-    .custom-pin.home-pin { border-radius: 8px; width: 30px; height: 30px; }
+    .custom-pin.home-pin { border-radius: 8px; width: 28px; height: 28px; }
     .custom-pin.opt-pin { background: #ffffff !important; border-style: dashed; }
     .custom-pin.selected {
       transform: scale(1.22);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.32), 0 4px 12px rgba(15, 23, 42, 0.45);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.34), 0 4px 12px rgba(15, 23, 42, 0.45);
       z-index: 999;
     }
     .pin-label {
       position: absolute;
-      left: 32px;
-      top: 50%;
-      transform: translateY(-50%);
       background: var(--card);
       color: var(--fg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 2px 7px;
+      padding: 1px 6px;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
       pointer-events: none;
+      line-height: 1.35;
     }
+    .pin-label.pos-right { left: 30px; top: 50%; transform: translateY(-50%); }
+    .pin-label.pos-left  { right: 30px; top: 50%; transform: translateY(-50%); }
+    .pin-label.pos-top   { left: 50%; bottom: 30px; transform: translateX(-50%); }
+    .pin-label.pos-bottom { left: 50%; top: 30px; transform: translateX(-50%); }
     .custom-pin.selected .pin-label {
       border-color: var(--primary);
       border-width: 1.5px;
       font-weight: 700;
     }
+    .hide-labels .custom-pin:not(.selected):not(.home-pin) .pin-label {
+      display: none;
+    }
     .leaflet-popup-content-wrapper {
       background: var(--card) !important;
       color: var(--fg) !important;
       border: 1px solid var(--border);
-      border-radius: 10px !important;
+      border-radius: 12px !important;
       font-family: inherit !important;
       font-size: 12px !important;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22) !important;
     }
+    .leaflet-popup-content { margin: 10px 12px !important; }
     .leaflet-popup-tip { background: var(--card) !important; }
+    .leaflet-popup-close-button { color: var(--muted) !important; top: 6px !important; right: 6px !important; }
 
     .map-legend {
       width: 100%;
@@ -432,7 +487,10 @@
     }
     .spot-item:first-child { border-top: none; }
     .spot-item:hover { background: var(--secondary); }
-    .spot-item.active { background: var(--accent); }
+    .spot-item.active {
+      background: var(--accent);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
     .spot-num {
       flex-shrink: 0;
       width: 24px;
@@ -578,28 +636,28 @@
     </div>
 
     <!-- 1. Hero Header -->
-    <header class="card p-4">
+    <header class="card hero-card p-4">
       <div class="header-top">
         <div style="min-width:0; flex:1;">
           <div class="row" style="margin-bottom:6px; gap:6px 8px;">
             <h1>2027 元旦 · 广州 + 顺德 8 人老城觅食行程</h1>
-            <span class="badge badge-primary">Locality 顺路优先版</span>
-            <span class="badge">2027.01.01 – 01.04</span>
+            <span class="badge badge-primary">Locality 顺路版</span>
+            <span class="badge">01.01 – 01.04</span>
           </div>
-          <p class="text-xs muted" style="line-height:1.6;">
+          <p class="text-xs muted" style="line-height:1.58;">
             落地：<strong style="color:var(--fg)">1.1 CA8349（10:35 白云 T3）</strong> ｜
-            据点：<strong style="color:var(--fg)">哇塞小屋江景公寓（沙面永庆坊店 · 如意坊 B 口 3 分钟）</strong> ｜
+            据点：<strong style="color:var(--fg)">哇塞小屋（沙面永庆坊 · 如意坊 B 口 3 分钟）</strong> ｜
             节奏：<strong style="color:var(--fg)">10:00 懒觉出门 · 1.3 顺德早起 · 1.4 自由返程</strong>
           </p>
         </div>
         <div class="header-actions">
           <div class="badge">
-            <span class="muted" style="margin-right:6px;">必吃打卡</span>
-            <span id="must-progress" class="mono" style="font-weight:700; color:var(--primary);">0 / 12</span>
+            <span class="muted" style="margin-right:4px;">打卡</span>
+            <span id="must-progress" class="mono" style="font-weight:700; color:var(--primary);">0/12</span>
           </div>
-          <button id="btn-theme" class="btn" title="切换浅色/深色主题">浅色/深色</button>
+          <button id="btn-theme" class="btn" title="切换浅色/深色主题">🌙 深色</button>
           <button id="btn-jump-timeline" class="btn">时间表 ↓</button>
-          <button id="btn-jump-prep" class="btn btn-primary">8 人备忘 ↓</button>
+          <button id="btn-jump-prep" class="btn btn-primary">备忘 ↓</button>
         </div>
       </div>
 
@@ -638,26 +696,30 @@
         <div class="controls-options">
           <label class="row" style="gap:5px; cursor:pointer;">
             <input id="toggle-route" type="checkbox" checked />
-            显示顺路动线
+            顺路动线
           </label>
           <label class="row" style="gap:5px; cursor:pointer;">
             <input id="toggle-optional" type="checkbox" checked />
-            显示可选分流点
+            可选分流
+          </label>
+          <label class="row" style="gap:5px; cursor:pointer;">
+            <input id="toggle-labels" type="checkbox" checked />
+            地图店名
           </label>
         </div>
       </div>
 
       <div class="map-grid">
-        <!-- SVG Map -->
+        <!-- Real Leaflet Map -->
         <div class="card" style="overflow:hidden;">
           <div class="map-toolbar">
-            <div class="row" style="gap:6px;">
-              <button id="btn-map-gz" class="btn">广州老城</button>
-              <button id="btn-map-sd" class="btn">顺德一日（容桂/大良）</button>
+            <div class="seg-group">
+              <button id="btn-map-gz" class="seg-btn active">广州老城</button>
+              <button id="btn-map-sd" class="seg-btn">顺德一日</button>
             </div>
             <div class="row" style="gap:6px;">
-              <button id="btn-tile-mode" class="btn" title="切换高德街道图/卫星图">切换卫星图</button>
-              <button id="zoom-reset" class="btn" title="自适应全部标点">自适应视野</button>
+              <button id="btn-tile-mode" class="btn" title="切换高德街道图/卫星图">🛰 卫星图</button>
+              <button id="zoom-reset" class="btn" title="自适应全部标点">⌖ 居中</button>
             </div>
           </div>
           <div id="map-subtitle" class="map-caption">以哇塞小屋（如意坊/黄沙）为圆心</div>
@@ -758,17 +820,24 @@
     // THEME INIT (Auto + Manual Toggle)
     // =========================================================
     const THEME_KEY = 'gz_ny2027_theme_v1';
+    function syncThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const btn = document.getElementById('btn-theme');
+      if (btn) btn.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+    }
     function initTheme() {
       let saved = null;
       try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
       if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       }
+      syncThemeBtn();
     }
     initTheme();
     document.getElementById('btn-theme').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+      syncThemeBtn();
     });
 
     // =========================================================
@@ -776,10 +845,10 @@
     // =========================================================
     const DAY_TABS = [
       { id: 'all', label: '广州全景', map: 'gz', desc: '以哇塞小屋（如意坊/黄沙）为圆心 · Day 1 西关 + Day 2 陈家祠/动漫星城/脆肉鲩 + 选去库洛支线' },
-      { id: 'd1', label: 'Day 1 · 1.1 西关', map: 'gz', desc: '10:35 白云T3落地 → 12:00 民宿放行李 → 全程步行圈扫西关老店 + 斩烧鹅回江景客厅' },
-      { id: 'd2', label: 'Day 2 · 1.2 陈家祠/动漫/脆肉鲩', map: 'gz', desc: '10:00出发（或8:30早茶）→ 陈家祠+西华路 → 下午动漫星城/库洛分流 → 17:30公园前顺得来脆肉鲩' },
-      { id: 'd3', label: 'Day 3 · 1.3 顺德', map: 'sd', desc: '08:30拼车赴顺德：容边排骨饭 → 容桂桑拿鸡 → 渔人码头 → 金榜双皮奶 → 丰尔毋米粥火锅' },
-      { id: 'd4', label: 'Day 4 · 1.4 自由返程', map: 'gz', desc: '不设强制行程：想早起的步行去广州酒家/莲香楼喝早茶买手信，中午/下午各自赴机场' },
+      { id: 'd1', label: 'D1 西关', map: 'gz', desc: '10:35 白云T3落地 → 12:00 民宿放行李 → 全程步行圈扫西关老店 + 斩烧鹅回江景客厅' },
+      { id: 'd2', label: 'D2 脆肉鲩', map: 'gz', desc: '10:00出发（或8:30早茶）→ 陈家祠+西华路 → 下午动漫星城/库洛分流 → 17:30公园前顺得来脆肉鲩' },
+      { id: 'd3', label: 'D3 顺德', map: 'sd', desc: '08:30拼车赴顺德：容边排骨饭 → 容桂桑拿鸡 → 渔人码头 → 金榜双皮奶 → 丰尔毋米粥火锅' },
+      { id: 'd4', label: 'D4 自由', map: 'gz', desc: '不设强制行程：想早起的步行去广州酒家/莲香楼喝早茶买手信，中午/下午各自赴机场' },
     ];
 
     const DAY_COLORS = {
@@ -1224,8 +1293,33 @@
       timelineFilter: 'all',
       showRoute: true,
       showOptional: true,
+      showLabels: true,
       selectedId: 'home',
       tileMode: 'street', // 'street' | 'sat'
+    };
+
+    // Per-spot smart label direction to prevent overlapping neighbors
+    const LABEL_POS = {
+      'home': 'left',
+      'd1-1': 'top',
+      'd1-2': 'left',
+      'd1-3': 'left',
+      'd1-4': 'bottom',
+      'd1-5': 'right',
+      'd1-6': 'left',
+      'd2-1': 'left',
+      'd2-2': 'top',
+      'd2-3': 'left',
+      'd2-4': 'right',
+      'd2-5': 'left',
+      'd2-opt-kuro': 'left',
+      'd4-1': 'right',
+      'sd-1': 'right',
+      'sd-2': 'left',
+      'sd-3': 'right',
+      'sd-4': 'left',
+      'sd-opt-fish': 'bottom',
+      'sd-5': 'right',
     };
 
     // Init Leaflet Map with Amap Retina Chinese tiles (GCJ-02, fast in China, zero API key)
@@ -1308,9 +1402,9 @@
         });
       });
 
-      document.getElementById('btn-map-gz').className = `btn ${state.activeMap === 'gz' ? 'btn-primary' : ''}`;
-      document.getElementById('btn-map-sd').className = `btn ${state.activeMap === 'sd' ? 'btn-primary' : ''}`;
-      document.getElementById('btn-tile-mode').textContent = state.tileMode === 'street' ? '切换卫星图' : '切回街道图';
+      document.getElementById('btn-map-gz').className = `seg-btn ${state.activeMap === 'gz' ? 'active' : ''}`;
+      document.getElementById('btn-map-sd').className = `seg-btn ${state.activeMap === 'sd' ? 'active' : ''}`;
+      document.getElementById('btn-tile-mode').textContent = state.tileMode === 'street' ? '🛰 卫星图' : '🗺 街道图';
       const meta = DAY_TABS.find(x => x.id === state.activeDay);
       document.getElementById('map-subtitle').textContent = meta ? meta.desc : '';
     }
@@ -1325,14 +1419,22 @@
         map.setView([target[0].lat, target[0].lon], 15, { animate: true });
       } else {
         const bounds = L.latLngBounds(target.map(s => [s.lat, s.lon]));
-        map.fitBounds(bounds, { padding: [46, 46], maxZoom: 15, animate: true });
+        map.fitBounds(bounds, {
+          paddingTopLeft: [58, 52],
+          paddingBottomRight: [92, 56],
+          maxZoom: 15,
+          animate: true,
+        });
       }
     }
 
-    function renderMap(shouldFit = false) {
+    function renderMap(shouldFit = false, openSelectedPopup = false) {
       routeLayer.clearLayers();
       markerLayer.clearLayers();
       markerMap.clear();
+
+      const mapEl = document.getElementById('leaflet-map');
+      mapEl.classList.toggle('hide-labels', !state.showLabels);
 
       const isGZ = state.activeMap === 'gz';
       const spots = getVisibleSpots();
@@ -1351,7 +1453,6 @@
             }).addTo(routeLayer);
           }
         });
-        // Dashed connector from 动漫星城 to 库洛咖啡店 when visible
         const anime = spots.find(s => s.id === 'd2-3');
         const kuro = spots.find(s => s.id === 'd2-opt-kuro');
         if (anime && kuro) {
@@ -1364,10 +1465,11 @@
         }
       }
 
-      // Add custom crisp numbered pins
+      // Add custom crisp numbered pins with smart non-overlapping label positions
       spots.forEach(s => {
         const isSel = s.id === state.selectedId;
         const hex = DAY_HEX[s.day] || '#2563eb';
+        const pos = LABEL_POS[s.id] || 'right';
         const pinCls = `custom-pin ${s.day === 'home' ? 'home-pin' : ''} ${s.optional ? 'opt-pin' : ''} ${isSel ? 'selected' : ''}`;
         const pinStyle = s.optional
           ? `border-color:${hex}; color:${hex};`
@@ -1375,9 +1477,9 @@
 
         const icon = L.divIcon({
           className: 'custom-pin-wrap',
-          html: `<div class="${pinCls}" style="${pinStyle}">${s.order}<span class="pin-label">${s.short}</span></div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
+          html: `<div class="${pinCls}" style="${pinStyle}">${s.order}<span class="pin-label pos-${pos}">${s.short}</span></div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
           popupAnchor: [0, -14],
         });
 
@@ -1387,16 +1489,20 @@
         }).addTo(markerLayer);
 
         marker.bindPopup(`
-          <div style="min-width:170px; max-width:230px; line-height:1.45;">
-            <div style="font-weight:700; margin-bottom:2px;">${s.name}</div>
+          <div style="min-width:165px; max-width:215px; line-height:1.45;">
+            <div style="font-weight:700; margin-bottom:2px; padding-right:12px;">${s.short}</div>
             <div style="color:var(--muted); margin-bottom:4px;">${s.timeSlot} · ${s.price}</div>
-            <div style="font-size:12px;">${s.mustEat.slice(0, 56)}${s.mustEat.length > 56 ? '…' : ''}</div>
+            <div style="font-size:12px; margin-bottom:6px;">${s.mustEat.slice(0, 44)}${s.mustEat.length > 44 ? '…' : ''}</div>
+            <button onclick="document.getElementById('detail-card').scrollIntoView({behavior:'smooth',block:'center'})"
+              style="background:var(--primary);color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;">
+              看详情 / 跳点评 ↓
+            </button>
           </div>
-        `);
+        `, { autoPanPadding: [24, 24] });
 
         marker.on('click', () => {
           state.selectedId = s.id;
-          renderMap(false);
+          renderMap(false, true);
           renderDetail();
           renderList();
         });
@@ -1406,6 +1512,10 @@
 
       if (shouldFit) {
         fitVisibleBounds();
+      }
+      if (openSelectedPopup) {
+        const m = markerMap.get(state.selectedId);
+        if (m) m.openPopup();
       }
     }
 
@@ -1586,7 +1696,7 @@
     }
 
     function renderChecklist() {
-      document.getElementById('must-progress').textContent = `${doneSet.size} / ${MUST_EATS.length}`;
+      document.getElementById('must-progress').textContent = `${doneSet.size}/${MUST_EATS.length}`;
       const grid = document.getElementById('checklist-grid');
       grid.innerHTML = MUST_EATS.map(item => {
         const done = doneSet.has(item.id);
@@ -1666,6 +1776,7 @@
     });
     document.getElementById('toggle-route').addEventListener('change', (e) => { state.showRoute = e.target.checked; renderMap(false); });
     document.getElementById('toggle-optional').addEventListener('change', (e) => { state.showOptional = e.target.checked; renderMap(false); renderList(); });
+    document.getElementById('toggle-labels').addEventListener('change', (e) => { state.showLabels = e.target.checked; renderMap(false); });
     document.getElementById('zoom-reset').addEventListener('click', () => fitVisibleBounds());
     document.getElementById('btn-jump-timeline').addEventListener('click', () => document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('btn-jump-prep').addEventListener('click', () => document.getElementById('prep-section').scrollIntoView({ behavior: 'smooth' }));
