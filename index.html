@@ -1282,7 +1282,8 @@
       const spot = SPOTS.find(s => s.id === state.selectedId) || getVisibleSpots()[0] || SPOTS[0];
       const el = document.getElementById('detail-card');
       const color = DAY_COLORS[spot.day];
-      const amapUrl = `https://ditu.amap.com/search?query=${encodeURIComponent(spot.searchKey || spot.name)}`;
+      const cityCode = spot.map === 'sd' ? '440600' : '440100';
+      const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(spot.searchKey || spot.name)}&center=${spot.lon},${spot.lat}&city=${cityCode}&view=map&src=gztrip2027&callnative=1`;
 
       el.innerHTML = `
         <div>
