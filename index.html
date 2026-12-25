@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 元旦 · 广州 + 顺德 8 人老城觅食行程与标注地图</title>
+  <link rel="stylesheet" href="./vendor/leaflet.css" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -299,20 +300,76 @@
       position: relative;
       width: 100%;
       max-width: 100%;
-      height: 360px;
+      height: 390px;
       overflow: hidden;
       background: var(--bg);
-      user-select: none;
-      touch-action: none;
+      z-index: 1;
     }
-    @media (min-width: 640px) { .map-viewport { height: 520px; } }
-    #trip-map {
+    @media (min-width: 640px) { .map-viewport { height: 530px; } }
+    #leaflet-map {
       width: 100%;
       height: 100%;
-      cursor: grab;
-      display: block;
+      z-index: 1;
     }
-    #trip-map:active { cursor: grabbing; }
+    html.dark #leaflet-map .leaflet-tile-pane {
+      filter: brightness(0.84) contrast(1.06) saturate(0.92);
+    }
+    .custom-pin-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+    .custom-pin {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .custom-pin.home-pin { border-radius: 8px; width: 30px; height: 30px; }
+    .custom-pin.opt-pin { background: #ffffff !important; border-style: dashed; }
+    .custom-pin.selected {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.32), 0 4px 12px rgba(15, 23, 42, 0.45);
+      z-index: 999;
+    }
+    .pin-label {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+    .custom-pin.selected .pin-label {
+      border-color: var(--primary);
+      border-width: 1.5px;
+      font-weight: 700;
+    }
+    .leaflet-popup-content-wrapper {
+      background: var(--card) !important;
+      color: var(--fg) !important;
+      border: 1px solid var(--border);
+      border-radius: 10px !important;
+      font-family: inherit !important;
+      font-size: 12px !important;
+    }
+    .leaflet-popup-tip { background: var(--card) !important; }
 
     .map-legend {
       width: 100%;
@@ -599,15 +656,14 @@
               <button id="btn-map-sd" class="btn">顺德一日（容桂/大良）</button>
             </div>
             <div class="row" style="gap:6px;">
-              <button id="zoom-in" class="btn btn-icon" title="放大">+</button>
-              <button id="zoom-out" class="btn btn-icon" title="缩小">−</button>
-              <button id="zoom-reset" class="btn" title="重置">重置</button>
+              <button id="btn-tile-mode" class="btn" title="切换高德街道图/卫星图">切换卫星图</button>
+              <button id="zoom-reset" class="btn" title="自适应全部标点">自适应视野</button>
             </div>
           </div>
           <div id="map-subtitle" class="map-caption">以哇塞小屋（如意坊/黄沙）为圆心</div>
 
           <div id="map-wrapper" class="map-viewport">
-            <svg id="trip-map" viewBox="0 0 920 620" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="leaflet-map"></div>
           </div>
           <div class="map-legend">
             <div class="row" style="gap:10px; margin-bottom:3px;">
@@ -618,7 +674,7 @@
               <span><span class="legend-dot" style="background:var(--chart-4)"></span>早茶/自由</span>
               <span><span class="legend-dot" style="border:2px solid var(--chart-5); background:transparent"></span>可选分流</span>
             </div>
-            <div class="muted">双指/滚轮/+− 缩放，拖拽平移；点标点可一键跳大众点评看店与高德导航</div>
+            <div class="muted">高德高清中文实景街道底图（免翻墙直连）· 双指/滚轮缩放，点击标点直接看详情与大众点评</div>
           </div>
         </div>
 
@@ -696,6 +752,7 @@
     <div id="toast">已复制到剪贴板</div>
   </div>
 
+  <script src="./vendor/leaflet.js"></script>
   <script>
     // =========================================================
     // THEME INIT (Auto + Manual Toggle)
@@ -743,7 +800,7 @@
         short: '哇塞小屋(据点)',
         category: '住宿据点',
         timeSlot: '1.1 12:00 寄存行李 · 1.4 退房',
-        lon: 113.2378, lat: 23.1128,
+        lon: 113.234572, lat: 23.110645,
         area: '荔湾 · 黄沙大道/珠光御景壹号',
         address: '荔湾区黄沙大道/誉江路（近 6/11 号线如意坊站 B 口步行约 3 分钟，黄沙站步行约 8 分钟）',
         transit: '1.1 白云 T3 拼 2 辆网约车直达约 45–55 分钟（人均 ~¥35）；出门 5–12 分钟全步行圈覆盖永庆坊/沙面/宝华路/大同路',
@@ -760,7 +817,7 @@
         short: '吴财记云吞面',
         category: '肠粉粥面',
         timeSlot: 'Day 1 · 12:30 落地第一顿',
-        lon: 113.2424, lat: 23.1137,
+        lon: 113.241756, lat: 23.112577,
         area: '荔湾 · 黄沙/大同路',
         address: '荔湾区大同路 84 号和隆里 20 号（百年西关大屋深巷内）',
         transit: '从哇塞小屋步行约 8 分钟即达（完全不用坐车！）',
@@ -777,7 +834,7 @@
         short: '陈添记+顺记冰室',
         category: '糖水小吃',
         timeSlot: 'Day 1 · 13:30 顺路扫街',
-        lon: 113.2442, lat: 23.1176,
+        lon: 113.242213, lat: 23.119662,
         area: '荔湾 · 宝华路',
         address: '陈添记：宝华路十五甫三巷 2 号 / 顺记冰室：宝华路 85 号（两家相距 2 分钟）',
         transit: '从吴财记步行约 7 分钟顺路北上至宝华路',
@@ -794,7 +851,7 @@
         short: '永庆坊·沙面慢逛',
         category: '顺路景点',
         timeSlot: 'Day 1 · 14:30 – 16:20 自由散步',
-        lon: 113.2405, lat: 23.1166,
+        lon: 113.238228, lat: 23.114823,
         area: '荔湾 · 恩宁路/沙面',
         address: '恩宁路永庆坊（月亮桥/粤剧艺术博物馆）或 沙面岛欧式老建筑群',
         transit: '就在宝华路西侧与民宿之间，步行 5–10 分钟，累了随时回民宿躺 20 分钟',
@@ -811,7 +868,7 @@
         short: '永兴烧腊斩料',
         category: '烧腊斩料',
         timeSlot: 'Day 1 · 16:25 卡点斩烧鹅',
-        lon: 113.2485, lat: 23.1116,
+        lon: 113.243807, lat: 23.110226,
         area: '荔湾 · 梯云东路',
         address: '荔湾区梯云东路 21 号-4 号铺（6/8 号线文化公园站 E 口步行 3 分钟）',
         transit: '从沙面/黄沙步行约 10 分钟，或 6 号线 2 站到文化公园 E 口',
@@ -828,7 +885,7 @@
         short: '向群粤菜+超记',
         category: '粤菜煲仔饭',
         timeSlot: 'Day 1 · 17:30 错峰正餐',
-        lon: 113.2552, lat: 23.1213,
+        lon: 113.250291, lat: 23.122054,
         area: '荔湾 · 龙津东路',
         address: '向群饭店：龙津东路 853 号 / 超记煲仔饭：龙津东路（步行 3 分钟）',
         transit: '从文化公园/民宿打车约 8–10 分钟（2 辆车），或 1 号线西门口站步行 6 分钟',
@@ -845,7 +902,7 @@
         short: '芬芳糖水+安乐炖汤',
         category: '糖水炖品',
         timeSlot: 'Day 1 · 20:00 糖水/夜宵',
-        lon: 113.2728, lat: 23.1058,
+        lon: 113.267203, lat: 23.106687,
         area: '海珠 · 同福东路（市二宫）',
         address: '芬芳甜品：同福东路 619 号 / 安乐炖品：同福东路 582 号（营业至 22:30–23:00）',
         transit: '从龙津东路打车过人民桥约 12 分钟；吃完打车 12 分钟回如意坊民宿',
@@ -862,7 +919,7 @@
         short: '陈家祠',
         category: '顺路景点',
         timeSlot: 'Day 2 · 10:00 民宿出发',
-        lon: 113.2456, lat: 23.1259,
+        lon: 113.245458, lat: 23.127149,
         area: '荔湾 · 中山七路',
         address: '荔湾区中山七路恩龙里 34 号（1/8 号线陈家祠站 D 口）',
         transit: '从哇塞小屋打车约 8 分钟，或 1 号线黄沙站坐 2 站直达陈家祠站',
@@ -879,7 +936,7 @@
         short: '西华路+伍湛记',
         category: '肠粉糖水',
         timeSlot: 'Day 2 · 11:30 – 13:30 午餐扫街',
-        lon: 113.2508, lat: 23.1320,
+        lon: 113.246469, lat: 23.132469,
         area: '荔湾 · 西华路 & 龙津中路',
         address: '芳记：西华路 280 号 / 沙湾甜品：第一津街 33 号 / 伍湛记：龙津中路 334 号',
         transit: '从陈家祠北门步行 5–7 分钟直达西华路，全部连成一线',
@@ -896,7 +953,7 @@
         short: '动漫星城',
         category: '二次元购物',
         timeSlot: 'Day 2 · 14:00 – 17:15 逛谷/自由分流',
-        lon: 113.2644, lat: 23.1257,
+        lon: 113.264338, lat: 23.126014,
         area: '越秀 · 公园前（人民公园地下）',
         address: '越秀区吉祥路 1 号（1/2 号线公园前站 F/H/K 口无缝直通，10:00–22:00）',
         transit: '从陈家祠/西门口坐 1 号线仅 2 站（5 分钟）直达公园前！且距今晚脆肉鲩老店步行仅 5 分钟！',
@@ -913,7 +970,7 @@
         short: '选·库洛咖啡(远)',
         category: '二次元打卡',
         timeSlot: 'Day 2 · 14:00 – 17:00 小分队支线',
-        lon: 113.2935, lat: 23.1378,
+        lon: 113.406415, lat: 23.178296,
         area: '天河区 · 天河智慧城（距老城约 15km）',
         address: '天河区高唐路天河智慧城时代 E-PARK 二期 10 栋一层（库洛游戏新总部）',
         transit: '21 号线「天河智慧城站 C 口」步行即达。从公园前出发：地铁约 45–50 分钟 / 打车约 35–40 分钟（往返约 1.5–2 小时）',
@@ -930,7 +987,7 @@
         short: '顺得来脆肉鲩★',
         category: '正宗脆肉鲩',
         timeSlot: 'Day 2 · 17:30 全员汇合重头戏',
-        lon: 113.2666, lat: 23.1243,
+        lon: 113.266914, lat: 23.125845,
         area: '越秀 · 公园前/广大一巷',
         address: '越秀区中山五路广大一巷 31 号（五月花商业广场后面，公园前站 E 口步行约 400m）',
         transit: '从动漫星城出站步行仅 5 分钟！吃饱直接坐 1 号线 4 站回黄沙/如意坊民宿，Locality 天花板！',
@@ -947,7 +1004,7 @@
         short: '文明路糖水',
         category: '糖水炖品',
         timeSlot: 'Day 2 · 19:45 饭后糖水',
-        lon: 113.2718, lat: 23.1214,
+        lon: 113.277790, lat: 23.122623,
         area: '越秀 · 文明路',
         address: '越秀区文明路 210 号（百花）/ 文明路 218 号（玫瑰）',
         transit: '从顺得来步行约 8–10 分钟即达文明路，吃完从北京路站坐 6 号线 4 站直回如意坊民宿！',
@@ -964,7 +1021,7 @@
         short: '广州酒家/莲香楼早茶',
         category: '早茶手信',
         timeSlot: 'Day 2 或 Day 4 · 08:00–08:30（免排队）',
-        lon: 113.2452, lat: 23.1152,
+        lon: 113.245928, lat: 23.113813,
         area: '荔湾 · 文昌南路 / 第十甫路',
         address: '广州酒家（文昌南路 2 号总店）或 莲香楼（第十甫路 67 号楼上茶市）',
         transit: '从哇塞小屋步行约 10–12 分钟，或打车起步价 4 分钟',
@@ -981,7 +1038,7 @@
         short: '容边排骨饭',
         category: '顺德早午餐',
         timeSlot: 'Day 3 · 09:30 顺德第一顿',
-        lon: 113.2885, lat: 22.7732,
+        lon: 113.309780, lat: 22.757534,
         area: '顺德 · 容桂老街',
         address: '顺德区容桂街道天河路 7 号',
         transit: '08:30 从如意坊民宿拼 2 辆网约车走广珠西线直达（约 50 分钟，人均 ~¥30！比坐城际快 45 分钟）',
@@ -998,7 +1055,7 @@
         short: '容桂桑拿鸡',
         category: '顺德正餐',
         timeSlot: 'Day 3 · 11:30 错峰午餐',
-        lon: 113.2782, lat: 22.7764,
+        lon: 113.296413, lat: 22.756118,
         area: '顺德 · 容桂合新路/文昌路',
         address: '正嘢家：容桂合新路 6 号 / 凤品居：容桂文昌路与合新路交叉口',
         transit: '从容边排骨饭打车约 6 分钟',
@@ -1015,7 +1072,7 @@
         short: '容桂渔人码头',
         category: '顺路消食',
         timeSlot: 'Day 3 · 13:15 – 14:30 吹风逛街',
-        lon: 113.2680, lat: 22.7852,
+        lon: 113.270144, lat: 22.779171,
         area: '顺德 · 容桂德胜河南岸',
         address: '顺德区容桂街道滨河路渔人码头',
         transit: '从桑拿鸡打车约 8 分钟',
@@ -1032,7 +1089,7 @@
         short: '金榜欢记双皮奶',
         category: '顺德糖水',
         timeSlot: 'Day 3 · 15:00 水牛奶下午茶',
-        lon: 113.2512, lat: 22.8330,
+        lon: 113.247900, lat: 22.837448,
         area: '顺德 · 大良金榜老街',
         address: '顺德区大良街道金榜上街 19 号（近清晖园/大良钟楼站）',
         transit: '从容桂渔人码头打车过德胜大桥约 15 分钟',
@@ -1049,7 +1106,7 @@
         short: '选·肥光鱼生',
         category: '顺德鱼生',
         timeSlot: 'Day 3 · 16:30 若爱吃鱼生顺路切一盘',
-        lon: 113.2592, lat: 22.8258,
+        lon: 113.255133, lat: 22.835585,
         area: '顺德 · 大良连源二路居民区',
         address: '顺德区大良街道连源二路五街 3 号（深巷无大招牌）',
         transit: '从金榜上街打车约 6 分钟',
@@ -1066,7 +1123,7 @@
         short: '丰尔粥底火锅★',
         category: '粥底火锅',
         timeSlot: 'Day 3 · 17:30 顺德收官大餐',
-        lon: 113.2932, lat: 22.8112,
+        lon: 113.269906, lat: 22.841072,
         area: '顺德 · 大良云盛路（近欢乐海岸/顺德学院站）',
         address: '顺德区大良街道云盛路 13 号',
         transit: '从大良老城打车约 10 分钟；吃完直接拼 2 辆车 50 分钟回如意坊民宿（或打车 8 分钟到顺德学院站坐 12 分钟城际回广州南站）！',
@@ -1143,73 +1200,17 @@
     ];
 
     // =========================================================
-    // 2. GEO PROJECTION & GEOMETRY
+    // 2. REAL LEAFLET + AMAP (高德高清中文街道 / 卫星底图)
     // =========================================================
-    const BOUNDS = {
-      gz: { minLon: 113.228, maxLon: 113.302, minLat: 23.094, maxLat: 23.144 },
-      sd: { minLon: 113.238, maxLon: 113.326, minLat: 22.756, maxLat: 22.845 },
+    const DAY_HEX = {
+      home: '#2563eb',
+      d1: '#ea580c',
+      d2: '#2563eb',
+      d3: '#059669',
+      d4: '#d97706',
+      opt: '#9333ea',
     };
-    function project(mapKey, lon, lat) {
-      const b = BOUNDS[mapKey];
-      const padX = 56, padY = 48;
-      const w = 920 - padX * 2, h = 620 - padY * 2;
-      return [
-        Math.round((padX + ((lon - b.minLon) / (b.maxLon - b.minLon)) * w) * 10) / 10,
-        Math.round((padY + ((b.maxLat - lat) / (b.maxLat - b.minLat)) * h) * 10) / 10
-      ];
-    }
-    function ptsToPath(mapKey, coords) {
-      return coords.map((c, i) => {
-        const [x, y] = project(mapKey, c[0], c[1]);
-        return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
-      }).join(' ');
-    }
 
-    const GZ_RIVER_MAIN = [
-      [113.228, 23.112], [113.235, 23.106], [113.244, 23.108], [113.253, 23.109],
-      [113.264, 23.112], [113.275, 23.113], [113.288, 23.113], [113.302, 23.112]
-    ];
-    const GZ_RIVER_SOUTH = [[113.235, 23.106], [113.240, 23.100], [113.244, 23.094]];
-    const GZ_METRO_LINE1 = [
-      [113.240, 23.111], [113.243, 23.119], [113.246, 23.126], [113.255, 23.125],
-      [113.264, 23.126], [113.275, 23.126], [113.286, 23.126]
-    ];
-    const GZ_STATIONS = [
-      { name: '如意坊(6/11)', lon: 113.236, lat: 23.114 },
-      { name: '黄沙(1/6)', lon: 113.240, lat: 23.110 },
-      { name: '长寿路(1)', lon: 113.243, lat: 23.119 },
-      { name: '陈家祠(1/8)', lon: 113.246, lat: 23.127 },
-      { name: '彩虹桥(8/11)', lon: 113.248, lat: 23.134 },
-      { name: '西门口(1)', lon: 113.255, lat: 23.126 },
-      { name: '文化公园(6/8)', lon: 113.250, lat: 23.109 },
-      { name: '公园前(1/2)', lon: 113.264, lat: 23.128 },
-      { name: '北京路(6)', lon: 113.269, lat: 23.119 },
-      { name: '市二宫(2)', lon: 113.270, lat: 23.106 },
-    ];
-    const GZ_DISTRICTS = [
-      { name: '荔湾 · 老西关（核心步行圈）', lon: 113.242, lat: 23.139 },
-      { name: '越秀 · 公园前/北京路', lon: 113.272, lat: 23.136 },
-      { name: '海珠 · 同福路', lon: 113.275, lat: 23.099 },
-    ];
-    const SD_RIVER = [
-      [113.238, 22.796], [113.254, 22.793], [113.268, 22.789],
-      [113.284, 22.793], [113.302, 22.794], [113.326, 22.792]
-    ];
-    const SD_STATIONS = [
-      { name: '大良钟楼(3号线)', lon: 113.255, lat: 22.837 },
-      { name: '顺德欢乐海岸(3号线)', lon: 113.288, lat: 22.806 },
-      { name: '城际·顺德学院站 (回广州南12分)', lon: 113.314, lat: 22.808, highlight: true },
-      { name: '城际·容桂站 (广州南来17分)', lon: 113.308, lat: 22.768, highlight: true },
-    ];
-    const SD_DISTRICTS = [
-      { name: '大良老城（金榜 / 清晖园）', lon: 113.255, lat: 22.842 },
-      { name: '大良东（欢乐海岸）', lon: 113.297, lat: 22.823 },
-      { name: '容桂老街区（早午餐+桑拿鸡）', lon: 113.268, lat: 22.763 },
-    ];
-
-    // =========================================================
-    // 3. STATE & HELPERS
-    // =========================================================
     const STORE_KEY = 'gz_ny2027_must_eat_v1';
     let doneSet = new Set();
     try {
@@ -1224,17 +1225,42 @@
       showRoute: true,
       showOptional: true,
       selectedId: 'home',
-      zoom: 1,
-      panX: 0,
-      panY: 0,
+      tileMode: 'street', // 'street' | 'sat'
     };
+
+    // Init Leaflet Map with Amap Retina Chinese tiles (GCJ-02, fast in China, zero API key)
+    const map = L.map('leaflet-map', {
+      center: [23.118, 113.252],
+      zoom: 14,
+      zoomControl: true,
+      attributionControl: false,
+    });
+
+    const amapStreet = L.tileLayer(
+      'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}',
+      { subdomains: ['1', '2', '3', '4'], maxZoom: 18, minZoom: 10 }
+    );
+    const amapSatBase = L.tileLayer(
+      'https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+      { subdomains: ['1', '2', '3', '4'], maxZoom: 18, minZoom: 10 }
+    );
+    const amapSatLabels = L.tileLayer(
+      'https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}',
+      { subdomains: ['1', '2', '3', '4'], maxZoom: 18, minZoom: 10 }
+    );
+    const amapSatGroup = L.layerGroup([amapSatBase, amapSatLabels]);
+    amapStreet.addTo(map);
+
+    const routeLayer = L.layerGroup().addTo(map);
+    const markerLayer = L.layerGroup().addTo(map);
+    const markerMap = new Map();
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
     }
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1276,151 +1302,111 @@
           const meta = DAY_TABS.find(x => x.id === id);
           state.activeDay = id;
           state.activeMap = meta.map;
-          state.zoom = 1; state.panX = 0; state.panY = 0;
           const vis = getVisibleSpots().filter(s => s.day !== 'home');
           state.selectedId = vis.length ? vis[0].id : (state.activeMap === 'gz' ? 'home' : 'sd-1');
-          renderAll();
+          renderAll(true);
         });
       });
 
       document.getElementById('btn-map-gz').className = `btn ${state.activeMap === 'gz' ? 'btn-primary' : ''}`;
       document.getElementById('btn-map-sd').className = `btn ${state.activeMap === 'sd' ? 'btn-primary' : ''}`;
+      document.getElementById('btn-tile-mode').textContent = state.tileMode === 'street' ? '切换卫星图' : '切回街道图';
       const meta = DAY_TABS.find(x => x.id === state.activeDay);
       document.getElementById('map-subtitle').textContent = meta ? meta.desc : '';
     }
 
-    function applyViewBox() {
-      const svg = document.getElementById('trip-map');
-      const w = 920 / state.zoom, h = 620 / state.zoom;
-      const x = (920 - w) / 2 - state.panX;
-      const y = (620 - h) / 2 - state.panY;
-      svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    function fitVisibleBounds() {
+      const spots = getVisibleSpots();
+      // Exclude far-east Kuro Cafe from default GZ old-city fit so old-town streets stay crisp & zoomed in
+      const coreSpots = spots.filter(s => s.id !== 'd2-opt-kuro');
+      const target = coreSpots.length ? coreSpots : spots;
+      if (!target.length) return;
+      if (target.length === 1) {
+        map.setView([target[0].lat, target[0].lon], 15, { animate: true });
+      } else {
+        const bounds = L.latLngBounds(target.map(s => [s.lat, s.lon]));
+        map.fitBounds(bounds, { padding: [46, 46], maxZoom: 15, animate: true });
+      }
     }
 
-    function renderMap() {
-      const svg = document.getElementById('trip-map');
+    function renderMap(shouldFit = false) {
+      routeLayer.clearLayers();
+      markerLayer.clearLayers();
+      markerMap.clear();
+
       const isGZ = state.activeMap === 'gz';
       const spots = getVisibleSpots();
 
-      let html = `
-        <defs>
-          <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
-            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="var(--border)" stroke-width="0.6" opacity="0.5"/>
-          </pattern>
-        </defs>
-        <rect x="-400" y="-400" width="1720" height="1420" fill="url(#grid)" />
-      `;
-
-      if (isGZ) {
-        html += `<path d="${ptsToPath('gz', GZ_RIVER_MAIN)}" fill="none" stroke="var(--chart-2)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
-        html += `<path d="${ptsToPath('gz', GZ_RIVER_SOUTH)}" fill="none" stroke="var(--chart-2)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
-        html += `<path d="${ptsToPath('gz', GZ_METRO_LINE1)}" fill="none" stroke="var(--chart-4)" stroke-width="3" opacity="0.28"/>`;
-        const [rx, ry] = project('gz', 113.261, 23.111);
-        html += `<text x="${rx}" y="${ry + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)" opacity="0.85">珠 江</text>`;
-      } else {
-        html += `<path d="${ptsToPath('sd', SD_RIVER)}" fill="none" stroke="var(--chart-2)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
-        const [rx, ry] = project('sd', 113.281, 22.792);
-        html += `<text x="${rx}" y="${ry + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)" opacity="0.85">德 胜 河（北：大良 ｜ 南：容桂）</text>`;
-      }
-
-      (isGZ ? GZ_DISTRICTS : SD_DISTRICTS).forEach(d => {
-        const [x, y] = project(state.activeMap, d.lon, d.lat);
-        html += `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)" opacity="0.35">${d.name}</text>`;
-      });
-
-      (isGZ ? GZ_STATIONS : SD_STATIONS).forEach(st => {
-        const [x, y] = project(state.activeMap, st.lon, st.lat);
-        if (st.highlight) {
-          html += `
-            <g>
-              <rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2.5"/>
-              <text x="${x}" y="${y - 11}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-5)">${st.name}</text>
-            </g>`;
-        } else {
-          html += `
-            <g opacity="0.72">
-              <circle cx="${x}" cy="${y}" r="3.5" fill="var(--muted)"/>
-              <text x="${x}" y="${y + 15}" text-anchor="middle" font-size="12" fill="var(--muted)">M ${st.name}</text>
-            </g>`;
-        }
-      });
-
-      if (isGZ && spots.some(s => s.id === 'd2-opt-kuro')) {
-        const [kx, ky] = project('gz', 113.2935, 23.1378);
-        const [px, py] = project('gz', 113.2644, 23.1257);
-        html += `
-          <rect x="${kx - 108}" y="${ky - 32}" width="170" height="72" rx="10"
-                fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.76"/>
-          <text x="${kx - 98}" y="${ky - 16}" font-size="12" font-weight="600" fill="var(--chart-5)">↗ 东北远途支线 (约15km)</text>
-          <text x="${kx - 98}" y="${ky + 32}" font-size="12" fill="var(--muted)">21号线天河智慧城C口</text>`;
-        if (state.showRoute) {
-          html += `<path d="M ${px} ${py} Q ${(px+kx)/2} ${py - 28} ${kx - 14} ${ky}" fill="none" stroke="var(--chart-5)" stroke-width="2" stroke-dasharray="4 4" opacity="0.65"/>`;
-        }
-      }
-
+      // Draw chronological route polylines on real map
       if (state.showRoute) {
         const groups = isGZ ? (state.activeDay === 'all' ? ['d1', 'd2'] : [state.activeDay]) : ['d3'];
         groups.forEach(dk => {
           const lineSpots = spots.filter(s => s.day === dk && !s.optional);
           if (lineSpots.length >= 2) {
-            const d = lineSpots.map((s, i) => {
-              const [x, y] = project(state.activeMap, s.lon, s.lat);
-              return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
-            }).join(' ');
-            html += `<path d="${d}" fill="none" stroke="${DAY_COLORS[dk]}" stroke-width="2.6" stroke-dasharray="6 5" opacity="0.68"/>`;
+            L.polyline(lineSpots.map(s => [s.lat, s.lon]), {
+              color: DAY_HEX[dk] || '#2563eb',
+              weight: 3.5,
+              opacity: 0.78,
+              dashArray: '8 7',
+            }).addTo(routeLayer);
           }
         });
+        // Dashed connector from 动漫星城 to 库洛咖啡店 when visible
+        const anime = spots.find(s => s.id === 'd2-3');
+        const kuro = spots.find(s => s.id === 'd2-opt-kuro');
+        if (anime && kuro) {
+          L.polyline([[anime.lat, anime.lon], [kuro.lat, kuro.lon]], {
+            color: DAY_HEX.opt,
+            weight: 2.5,
+            opacity: 0.6,
+            dashArray: '5 6',
+          }).addTo(routeLayer);
+        }
       }
 
-      const OFFSETS = {
-        'home': [-14, 18], 'd1-1': [14, 16], 'd1-2': [14, -12], 'd1-3': [-14, -12],
-        'd1-4': [14, 16], 'd1-5': [14, -10], 'd1-6': [-14, 16], 'd2-1': [-14, -12],
-        'd2-2': [14, -10], 'd2-3': [-14, -14], 'd2-4': [14, 12], 'd2-5': [14, 14],
-        'd2-opt-kuro': [-14, 4], 'd4-1': [14, 4], 'sd-4': [-12, -16], 'sd-opt-fish': [14, 4],
-      };
-
-      const sorted = [...spots].sort((a, b) => (a.id === state.selectedId ? 1 : b.id === state.selectedId ? -1 : 0));
-      sorted.forEach(s => {
-        const [x, y] = project(state.activeMap, s.lon, s.lat);
+      // Add custom crisp numbered pins
+      spots.forEach(s => {
         const isSel = s.id === state.selectedId;
-        const color = DAY_COLORS[s.day];
-        const [ox, oy] = OFFSETS[s.id] || [14, -10];
-        const anchor = ox < 0 ? 'end' : 'start';
+        const hex = DAY_HEX[s.day] || '#2563eb';
+        const pinCls = `custom-pin ${s.day === 'home' ? 'home-pin' : ''} ${s.optional ? 'opt-pin' : ''} ${isSel ? 'selected' : ''}`;
+        const pinStyle = s.optional
+          ? `border-color:${hex}; color:${hex};`
+          : `background:${hex};`;
 
-        html += `<g class="spot-pin" style="cursor:pointer" data-id="${s.id}">`;
-        if (isSel) html += `<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${color}" stroke-width="2.5" class="pin-pulse"/>`;
-
-        if (s.day === 'home') {
-          html += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="6" fill="${color}" stroke="var(--card)" stroke-width="${isSel ? 3 : 2}"/>`;
-          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-fg)">${s.order}</text>`;
-        } else if (s.optional) {
-          html += `<circle cx="${x}" cy="${y}" r="${isSel ? 13 : 11}" fill="var(--card)" stroke="${color}" stroke-width="2.6" stroke-dasharray="3 2"/>`;
-          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${s.order}</text>`;
-        } else {
-          html += `<circle cx="${x}" cy="${y}" r="${isSel ? 13 : 11}" fill="${color}" stroke="var(--card)" stroke-width="${isSel ? 3 : 2}"/>`;
-          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-fg)">${s.order}</text>`;
-        }
-
-        const labelW = s.short.length * 12 + 12;
-        const rectX = anchor === 'start' ? x + ox - 4 : x + ox - labelW + 4;
-        const rectY = y + oy - 13;
-        html += `
-          <rect x="${rectX}" y="${rectY}" width="${labelW}" height="20" rx="5"
-                fill="var(--card)" stroke="${isSel ? color : 'var(--border)'}" stroke-width="${isSel ? 1.8 : 1}" opacity="0.95"/>
-          <text x="${x + ox + (anchor === 'start' ? 2 : -2)}" y="${y + oy + 1}" text-anchor="${anchor}"
-                font-size="12" font-weight="${isSel ? '700' : '500'}" fill="var(--fg)">${s.short}</text>
-        </g>`;
-      });
-
-      svg.innerHTML = html;
-      applyViewBox();
-      svg.querySelectorAll('.spot-pin').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          state.selectedId = el.dataset.id;
-          renderMap(); renderDetail(); renderList();
+        const icon = L.divIcon({
+          className: 'custom-pin-wrap',
+          html: `<div class="${pinCls}" style="${pinStyle}">${s.order}<span class="pin-label">${s.short}</span></div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14],
         });
+
+        const marker = L.marker([s.lat, s.lon], {
+          icon,
+          zIndexOffset: isSel ? 1000 : (s.day === 'home' ? 500 : 100),
+        }).addTo(markerLayer);
+
+        marker.bindPopup(`
+          <div style="min-width:170px; max-width:230px; line-height:1.45;">
+            <div style="font-weight:700; margin-bottom:2px;">${s.name}</div>
+            <div style="color:var(--muted); margin-bottom:4px;">${s.timeSlot} · ${s.price}</div>
+            <div style="font-size:12px;">${s.mustEat.slice(0, 56)}${s.mustEat.length > 56 ? '…' : ''}</div>
+          </div>
+        `);
+
+        marker.on('click', () => {
+          state.selectedId = s.id;
+          renderMap(false);
+          renderDetail();
+          renderList();
+        });
+
+        markerMap.set(s.id, marker);
       });
+
+      if (shouldFit) {
+        fitVisibleBounds();
+      }
     }
 
     // Show WeChat hint banner when opened inside WeChat
@@ -1535,8 +1521,14 @@
       }).join('');
       el.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
+          const spot = SPOTS.find(s => s.id === btn.dataset.id);
           state.selectedId = btn.dataset.id;
-          renderMap(); renderDetail(); renderList();
+          renderMap(false); renderDetail(); renderList();
+          if (spot) {
+            map.flyTo([spot.lat, spot.lon], Math.max(map.getZoom(), 15), { duration: 0.6 });
+            const m = markerMap.get(spot.id);
+            if (m) m.openPopup();
+          }
         });
       });
     }
@@ -1632,13 +1624,18 @@
         document.getElementById('toggle-optional').checked = true;
       }
       state.selectedId = spot.id;
-      state.zoom = 1; state.panX = 0; state.panY = 0;
-      renderAll();
+      renderAll(false);
       document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        map.invalidateSize();
+        map.flyTo([spot.lat, spot.lon], 15, { duration: 0.7 });
+        const m = markerMap.get(spot.id);
+        if (m) m.openPopup();
+      }, 220);
     }
 
-    function renderAll() {
-      renderControls(); renderMap(); renderDetail(); renderList(); renderTimeline(); renderChecklist();
+    function renderAll(shouldFit = false) {
+      renderControls(); renderMap(shouldFit); renderDetail(); renderList(); renderTimeline(); renderChecklist();
     }
 
     // =========================================================
@@ -1647,19 +1644,29 @@
     document.getElementById('btn-map-gz').addEventListener('click', () => {
       state.activeMap = 'gz';
       if (state.activeDay === 'd3') state.activeDay = 'all';
-      state.zoom = 1; state.panX = 0; state.panY = 0; state.selectedId = 'home';
-      renderAll();
+      state.selectedId = 'home';
+      renderAll(true);
     });
     document.getElementById('btn-map-sd').addEventListener('click', () => {
       state.activeMap = 'sd'; state.activeDay = 'd3';
-      state.zoom = 1; state.panX = 0; state.panY = 0; state.selectedId = 'sd-1';
-      renderAll();
+      state.selectedId = 'sd-1';
+      renderAll(true);
     });
-    document.getElementById('toggle-route').addEventListener('change', (e) => { state.showRoute = e.target.checked; renderMap(); });
-    document.getElementById('toggle-optional').addEventListener('change', (e) => { state.showOptional = e.target.checked; renderMap(); renderList(); });
-    document.getElementById('zoom-in').addEventListener('click', () => { state.zoom = Math.min(2.6, state.zoom * 1.25); applyViewBox(); });
-    document.getElementById('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.85, state.zoom / 1.25); applyViewBox(); });
-    document.getElementById('zoom-reset').addEventListener('click', () => { state.zoom = 1; state.panX = 0; state.panY = 0; applyViewBox(); });
+    document.getElementById('btn-tile-mode').addEventListener('click', () => {
+      if (state.tileMode === 'street') {
+        map.removeLayer(amapStreet);
+        amapSatGroup.addTo(map);
+        state.tileMode = 'sat';
+      } else {
+        map.removeLayer(amapSatGroup);
+        amapStreet.addTo(map);
+        state.tileMode = 'street';
+      }
+      renderControls();
+    });
+    document.getElementById('toggle-route').addEventListener('change', (e) => { state.showRoute = e.target.checked; renderMap(false); });
+    document.getElementById('toggle-optional').addEventListener('change', (e) => { state.showOptional = e.target.checked; renderMap(false); renderList(); });
+    document.getElementById('zoom-reset').addEventListener('click', () => fitVisibleBounds());
     document.getElementById('btn-jump-timeline').addEventListener('click', () => document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('btn-jump-prep').addEventListener('click', () => document.getElementById('prep-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('reset-check').addEventListener('click', () => {
@@ -1669,30 +1676,9 @@
       showToast('已重置打卡清单');
     });
 
-    const wrapper = document.getElementById('map-wrapper');
-    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-    wrapper.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.spot-pin')) return;
-      dragging = true; sx = e.clientX; sy = e.clientY; ox = state.panX; oy = state.panY;
-      wrapper.setPointerCapture(e.pointerId);
-    });
-    wrapper.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const rect = wrapper.getBoundingClientRect();
-      const scale = (920 / state.zoom) / rect.width;
-      state.panX = ox + (e.clientX - sx) * scale;
-      state.panY = oy + (e.clientY - sy) * scale;
-      applyViewBox();
-    });
-    wrapper.addEventListener('pointerup', () => { dragging = false; });
-    wrapper.addEventListener('pointercancel', () => { dragging = false; });
-    wrapper.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      state.zoom = Math.max(0.85, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
-      applyViewBox();
-    }, { passive: false });
-
-    renderAll();
+    window.addEventListener('resize', () => map.invalidateSize());
+    renderAll(true);
+    setTimeout(() => map.invalidateSize(), 200);
   </script>
 </body>
 </html>
