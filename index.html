@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 元旦 · 广州 + 顺德 8 人老城觅食行程与标注地图</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --secondary: #f1f3f6;
+      --accent: #e8f0fe;
+      --border: #e2e6ec;
+      --fg: #181c23;
+      --muted: #5d6675;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --link: #1d4ed8;
+      --chart-1: #ea580c;
+      --chart-2: #2563eb;
+      --chart-3: #059669;
+      --chart-4: #d97706;
+      --chart-5: #9333ea;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.dark {
+      --bg: #0f131a;
+      --card: #171c26;
+      --secondary: #1f2633;
+      --accent: #1e2d4a;
+      --border: #2a3344;
+      --fg: #eef2f7;
+      --muted: #98a4b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --link: #60a5fa;
+      --chart-1: #fb923c;
+      --chart-2: #60a5fa;
+      --chart-3: #34d399;
+      --chart-4: #fbbf24;
+      --chart-5: #c084fc;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 20px 22px 48px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .p-4 { padding: 16px; }
+    .p-3 { padding: 12px; }
+
+    /* Typography */
+    h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    p { margin: 0; }
+    @media (min-width: 640px) {
+      h1 { font-size: 21px; }
+      h2 { font-size: 17px; }
+    }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Flex / Grid helpers */
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--secondary);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--fg);
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { opacity: 0.86; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-icon { width: 30px; height: 28px; padding: 0; font-weight: 700; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Header Grid */
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 640px) { .req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .req-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .req-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .req-box strong { display: block; margin-bottom: 2px; }
+
+    /* Scrollbar hide */
+    .scroll-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .scroll-strip::-webkit-scrollbar { display: none; }
+
+    /* Main Map + Sidebar Grid */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .map-grid { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); }
+    }
+
+    .map-toolbar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      overflow: hidden;
+      background: var(--bg);
+      user-select: none;
+      touch-action: none;
+    }
+    @media (min-width: 640px) { .map-viewport { height: 540px; } }
+    #trip-map {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      display: block;
+    }
+    #trip-map:active { cursor: grabbing; }
+
+    .map-legend {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      max-width: calc(100% - 20px);
+      background: var(--card);
+      opacity: 0.94;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      pointer-events: none;
+      box-shadow: var(--shadow);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    /* Sidebar */
+    .detail-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .spot-list {
+      max-height: 340px;
+      overflow-y: auto;
+    }
+    .spot-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--fg);
+      transition: background 0.12s;
+    }
+    .spot-item:first-child { border-top: none; }
+    .spot-item:hover { background: var(--secondary); }
+    .spot-item.active { background: var(--accent); }
+    .spot-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Timeline */
+    .day-card-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .day-card-head { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tl-row {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tl-row:first-child { border-top: none; }
+    .tl-row:hover { background: var(--secondary); }
+    @media (min-width: 640px) {
+      .tl-row { flex-direction: row; align-items: flex-start; gap: 16px; }
+    }
+    .tl-time {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 640px) {
+      .tl-time { width: 136px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+
+    /* Bottom Checklist + Memo Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .bottom-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .check-item {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .check-item.done {
+      background: var(--secondary);
+      border-color: var(--primary);
+    }
+    .check-item.done .dish-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .memo-box {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .memo-box ul { margin: 6px 0 0; padding-left: 16px; }
+    .memo-box li { margin-bottom: 5px; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Hero Header -->
+    <header class="card p-4">
+      <div class="between">
+        <div style="min-width:0; flex:1;">
+          <div class="row" style="margin-bottom:6px;">
+            <h1>2027 元旦 · 广州 + 顺德 8 人老城觅食行程</h1>
+            <span class="badge badge-primary">Locality 顺路优先版</span>
+            <span class="badge">2027.01.01 – 01.04</span>
+          </div>
+          <p class="text-xs muted">
+            落地：<strong style="color:var(--fg)">1.1 CA8349（10:35 白云 T3）</strong> ｜
+            据点：<strong style="color:var(--fg)">哇塞小屋江景公寓（沙面永庆坊店 · 如意坊 B 口 3 分钟）</strong> ｜
+            节奏：<strong style="color:var(--fg)">10:00 懒觉出门 · 1.3 顺德早起 · 1.4 自由返程</strong>
+          </p>
+        </div>
+        <div class="row">
+          <div class="badge">
+            <span class="muted" style="margin-right:6px;">必吃打卡</span>
+            <span id="must-progress" class="mono" style="font-weight:700; color:var(--primary);">0 / 12</span>
+          </div>
+          <button id="btn-theme" class="btn" title="切换浅色/深色主题">浅色/深色</button>
+          <button id="btn-jump-timeline" class="btn">时间表 ↓</button>
+          <button id="btn-jump-prep" class="btn btn-primary">8 人备忘 ↓</button>
+        </div>
+      </div>
+
+      <div class="req-grid">
+        <div class="req-box">
+          <strong>🐟 正宗脆肉鲩</strong>
+          <span class="muted">Day 2 晚 · 顺得来一鱼六吃</span>
+        </div>
+        <div class="req-box">
+          <strong>🍲 顺德粥底火锅</strong>
+          <span class="muted">Day 3 晚 · 丰尔毋米粥火锅</span>
+        </div>
+        <div class="req-box">
+          <strong>🏛️ 陈家祠顺路</strong>
+          <span class="muted">Day 2 早 · 距民宿 2 站+西华路</span>
+        </div>
+        <div class="req-box">
+          <strong>🎮 动漫星城 + 库洛</strong>
+          <span class="muted">Day 2 午 · 公园前逛谷/分流</span>
+        </div>
+        <div class="req-box">
+          <strong>🍮 糖水 + 早茶</strong>
+          <span class="muted">每日 1 家老广糖水 + 西关早茶</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Map Controls + Interactive Map -->
+    <section id="map-section" class="col">
+      <div class="card p-3 between">
+        <div id="day-tabs" class="scroll-strip"></div>
+        <div class="row text-xs muted">
+          <label class="row" style="gap:5px; cursor:pointer;">
+            <input id="toggle-route" type="checkbox" checked />
+            显示顺路动线
+          </label>
+          <label class="row" style="gap:5px; cursor:pointer;">
+            <input id="toggle-optional" type="checkbox" checked />
+            显示可选分流点
+          </label>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <!-- SVG Map -->
+        <div class="card" style="overflow:hidden;">
+          <div class="map-toolbar">
+            <div class="row" style="min-width:0; flex:1;">
+              <span id="map-badge" class="badge badge-primary">广州老城</span>
+              <span id="map-subtitle" class="text-xs muted truncate">以哇塞小屋（如意坊/黄沙）为圆心</span>
+            </div>
+            <div class="row">
+              <button id="btn-map-gz" class="btn">广州老城 + 支线</button>
+              <button id="btn-map-sd" class="btn">顺德一日（容桂/大良）</button>
+              <button id="zoom-in" class="btn btn-icon" title="放大">+</button>
+              <button id="zoom-out" class="btn btn-icon" title="缩小">−</button>
+              <button id="zoom-reset" class="btn" title="重置">重置</button>
+            </div>
+          </div>
+
+          <div id="map-wrapper" class="map-viewport">
+            <svg id="trip-map" viewBox="0 0 920 620" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="map-legend">
+              <div class="row" style="gap:10px; margin-bottom:3px;">
+                <span><span class="legend-dot" style="border-radius:3px; background:var(--primary)"></span>民宿据点</span>
+                <span><span class="legend-dot" style="background:var(--chart-1)"></span>Day 1 西关</span>
+                <span><span class="legend-dot" style="background:var(--chart-2)"></span>Day 2 陈家祠+动漫+脆肉鲩</span>
+                <span><span class="legend-dot" style="background:var(--chart-3)"></span>Day 3 顺德</span>
+                <span><span class="legend-dot" style="background:var(--chart-4)"></span>早茶/自由</span>
+                <span><span class="legend-dot" style="border:2px solid var(--chart-5); background:transparent"></span>可选分流</span>
+              </div>
+              <div class="muted">滚轮/+− 缩放，拖拽平移；点击标点查看详情与高德一键导航</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail + Spot List -->
+        <aside class="col">
+          <div id="detail-card" class="card p-4 col"></div>
+          <div class="card" style="overflow:hidden;">
+            <div class="between" style="padding:10px 14px; border-bottom:1px solid var(--border);">
+              <span class="text-xs" style="font-weight:700;">当前地图标点列表</span>
+              <span id="list-count" class="text-xs mono muted">0 处</span>
+            </div>
+            <div id="spot-list" class="spot-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Chronological Timeline -->
+    <section id="timeline-section" class="col">
+      <div class="between">
+        <div>
+          <h2>逐日详细行程（按 Locality 顺路编排）</h2>
+          <p class="text-xs muted" style="margin-top:2px;">点击「地图定位」可直接跳回上方地图高亮；所有景点均与顶级本地老店绑定，绝不空跑。</p>
+        </div>
+        <div id="timeline-filter-btns" class="scroll-strip"></div>
+      </div>
+      <div id="timeline-container" class="col" style="gap:14px;"></div>
+    </section>
+
+    <!-- 4. Checklist + 8-Person Memo -->
+    <section id="prep-section" class="bottom-grid">
+      <div class="card p-4 col">
+        <div class="between" style="padding-bottom:10px; border-bottom:1px solid var(--border);">
+          <div>
+            <h2>本次 12 大必吃清单（勾选本地保存）</h2>
+            <p class="text-xs muted">点击「定位」直接在地图找到对应老店</p>
+          </div>
+          <button id="reset-check" class="btn">重置</button>
+        </div>
+        <div id="checklist-grid" class="check-grid"></div>
+      </div>
+
+      <div class="card p-4 col">
+        <h2 style="padding-bottom:10px; border-bottom:1px solid var(--border);">7–8 人出行实战备忘（出发前必看）</h2>
+        <div class="memo-box">
+          <strong>1. 提前 2–3 天电话订位（8 人大台最关键！）</strong>
+          <ul class="muted">
+            <li><strong style="color:var(--fg)">顺得来私厨（脆肉鲩）</strong>：务必提前电话预约 1 月 2 日晚 17:30 的 8 人大台，并说明预留一条 <strong style="color:var(--fg)">7–8 斤大脆肉鲩做一鱼六吃</strong>！</li>
+            <li><strong style="color:var(--fg)">顺德正嘢家/凤品居（桑拿鸡）& 丰尔粥食（粥底火锅）</strong>：1 月 3 日提前半天电话确认 8 人大桌，避免现场等拼桌。</li>
+            <li><strong style="color:var(--fg)">陈家祠门票</strong>：提前 1–3 天在「广东民间工艺博物馆」公众号约 1 月 2 日上午时段（门票 ¥10，元旦易约满）。</li>
+          </ul>
+        </div>
+        <div class="memo-box">
+          <strong>2. 7–8 人交通神技：拼 2 辆车往往比地铁+城际更爽更便宜</strong>
+          <ul class="muted">
+            <li><strong style="color:var(--fg)">1.1 白云 T3 → 哇塞小屋</strong>：T3 无 3 号线直通，8 人拖箱换城际太累；直接叫 <strong style="color:var(--fg)">2 辆网约车（或 1 台 7 座+1 小车）</strong>约 45–55 分钟直达，人均仅 ~¥35。</li>
+            <li><strong style="color:var(--fg)">1.3 往返顺德（容桂+大良）</strong>：从如意坊上广珠西线高速到顺德仅 ~50 分钟！8 人拼 2 辆网约车单程 ~¥120/车（<strong style="color:var(--fg)">人均 ~¥30</strong>），比坐地铁到广州南站再换城际快 45 分钟，跨镇转场无缝衔接！</li>
+          </ul>
+        </div>
+        <div class="memo-box">
+          <strong>3. 库洛咖啡店（KURO CAFE）元旦实况提醒</strong>
+          <p class="muted" style="margin-top:4px;">
+            位于<strong style="color:var(--fg)">天河智慧城时代 E-PARK 二期（21 号线天河智慧城站 C 口）</strong>，距老城单程约 45–50 分钟地铁 / 35–40 分钟打车。日常可直接进，但<strong style="color:var(--fg)">元旦若赶上版本活动/限定周边可能现场派手环或验游戏 UID</strong>，建议 12 月底看一眼「库街区 / 鸣潮 / 战双」公告，再决定 Day 2 下午是否派小分队前往。
+          </p>
+        </div>
+        <div class="memo-box">
+          <strong>4. 民宿江景大客厅的隐藏用法</strong>
+          <p class="muted" style="margin-top:4px;">
+            4 房 2 卫一线江景大客厅别浪费！<strong style="color:var(--fg)">永兴烧腊（纯外带）</strong>、<strong style="color:var(--fg)">超记煲仔饭</strong>、街坊糖水完全可以打包回客厅 8 人夜宵聚会；提前和房东沟通 1.1 中午 12:00 放行李 & 1.4 退房寄存。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast">已复制到剪贴板</div>
+  </div>
+
+  <script>
+    // =========================================================
+    // THEME INIT (Auto + Manual Toggle)
+    // =========================================================
+    const THEME_KEY = 'gz_ny2027_theme_v1';
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
+      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    initTheme();
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    // =========================================================
+    // 1. VERIFIED DATA
+    // =========================================================
+    const DAY_TABS = [
+      { id: 'all', label: '广州老城全景', map: 'gz', desc: '以哇塞小屋（如意坊/黄沙）为圆心 · Day 1 西关 + Day 2 陈家祠/动漫星城/脆肉鲩 + 选去库洛支线' },
+      { id: 'd1', label: 'Day 1 · 1.1 落地西关扫街', map: 'gz', desc: '10:35 白云T3落地 → 12:00 民宿放行李 → 全程步行圈扫西关老店 + 斩烧鹅回江景客厅' },
+      { id: 'd2', label: 'Day 2 · 1.2 陈家祠+二次元+脆肉鲩', map: 'gz', desc: '10:00出发（或8:30早茶）→ 陈家祠+西华路 → 下午动漫星城/库洛分流 → 17:30公园前顺得来脆肉鲩' },
+      { id: 'd3', label: 'Day 3 · 1.3 顺德早起一日', map: 'sd', desc: '08:30拼车赴顺德：容边排骨饭 → 容桂桑拿鸡 → 渔人码头 → 金榜双皮奶 → 丰尔毋米粥火锅' },
+      { id: 'd4', label: 'Day 4 · 1.4 自由早茶返程', map: 'gz', desc: '不设强制行程：想早起的步行去广州酒家/莲香楼喝早茶买手信，中午/下午各自赴机场' },
+    ];
+
+    const DAY_COLORS = {
+      home: 'var(--primary)',
+      d1: 'var(--chart-1)',
+      d2: 'var(--chart-2)',
+      d3: 'var(--chart-3)',
+      d4: 'var(--chart-4)',
+      opt: 'var(--chart-5)',
+    };
+
+    const SPOTS = [
+      {
+        id: 'home', map: 'gz', day: 'home', order: '家', optional: false,
+        name: '民宿据点：哇塞小屋江景公寓（沙面永庆坊店）',
+        searchKey: '广州珠光御景壹号',
+        short: '哇塞小屋(据点)',
+        category: '住宿据点',
+        timeSlot: '1.1 12:00 寄存行李 · 1.4 退房',
+        lon: 113.2378, lat: 23.1128,
+        area: '荔湾 · 黄沙大道/珠光御景壹号',
+        address: '荔湾区黄沙大道/誉江路（近 6/11 号线如意坊站 B 口步行约 3 分钟，黄沙站步行约 8 分钟）',
+        transit: '1.1 白云 T3 拼 2 辆网约车直达约 45–55 分钟（人均 ~¥35）；出门 5–12 分钟全步行圈覆盖永庆坊/沙面/宝华路/大同路',
+        mustEat: '4 房 2 卫一线江景大客厅！晚上强烈建议打包永兴烧鹅、糖水回客厅 8 人夜宵聚会',
+        tips: '提前一天微信告知房东 1.1 中午 12 点先放行李，以及 1.4 下午返程队员的行李寄存方式。',
+        price: '已预订',
+        tags: ['6/11号线如意坊3分', '西关核心步行圈', '江景客厅夜宵局']
+      },
+      {
+        id: 'd1-1', map: 'gz', day: 'd1', order: '1', optional: false,
+        name: '吴财记面家（大同路深巷总店）',
+        searchKey: '吴财记面家 大同路 广州',
+        short: '吴财记云吞面',
+        category: '肠粉粥面',
+        timeSlot: 'Day 1 · 12:30 落地第一顿',
+        lon: 113.2424, lat: 23.1137,
+        area: '荔湾 · 黄沙/大同路',
+        address: '荔湾区大同路 84 号和隆里 20 号（百年西关大屋深巷内）',
+        transit: '从哇塞小屋步行约 8 分钟即达（完全不用坐车！）',
+        mustEat: '传统鲜肉竹升云吞面（细蓉）、锦卤炸云吞（蘸酸甜汁一绝）、柱侯牛腩捞面',
+        tips: '落地放完行李第一顿先别吃太撑！8 人可以点 4 碗面 + 2 份炸云吞分着垫胃，后面还要连扫宝华路。',
+        price: '人均 ¥22–30',
+        tags: ['米其林老字号', '步行8分钟', '锦卤炸云吞必点']
+      },
+      {
+        id: 'd1-2', map: 'gz', day: 'd1', order: '2', optional: false,
+        name: '宝华路小吃双绝：陈添记鱼皮 + 顺记冰室',
+        searchKey: '陈添记 宝华路 广州',
+        short: '陈添记+顺记冰室',
+        category: '糖水小吃',
+        timeSlot: 'Day 1 · 13:30 顺路扫街',
+        lon: 113.2442, lat: 23.1176,
+        area: '荔湾 · 宝华路',
+        address: '陈添记：宝华路十五甫三巷 2 号 / 顺记冰室：宝华路 85 号（两家相距 2 分钟）',
+        transit: '从吴财记步行约 7 分钟顺路北上至宝华路',
+        mustEat: '陈添记祖传爽鱼皮（脆爽无腥）、艇仔粥；顺记冰室传统手打椰子雪糕 & 芒果雪糕；巷口还有林林牛杂',
+        tips: '陈添记翻台飞快、现拌即食；顺记冰室是老西关仅存的传统手打雪糕老字号，刚好当第一顿甜品！',
+        price: '人均 ¥25–35',
+        tags: ['步行连逛', '爽鱼皮', '老广手打雪糕']
+      },
+      {
+        id: 'd1-3', map: 'gz', day: 'd1', order: '3', optional: false,
+        name: '永庆坊 / 荔湾湖公园 / 沙面岛（慢逛消食）',
+        searchKey: '永庆坊 广州',
+        short: '永庆坊·沙面慢逛',
+        category: '顺路景点',
+        timeSlot: 'Day 1 · 14:30 – 16:20 自由散步',
+        lon: 113.2405, lat: 23.1166,
+        area: '荔湾 · 恩宁路/沙面',
+        address: '恩宁路永庆坊（月亮桥/粤剧艺术博物馆）或 沙面岛欧式老建筑群',
+        transit: '就在宝华路西侧与民宿之间，步行 5–10 分钟，累了随时回民宿躺 20 分钟',
+        mustEat: '主打松弛消食！恩宁路骑楼拍照、荔湾湖看老广下棋，或者去沙面榕树下喝杯咖啡',
+        tips: '就在家门口完全不赶时间，8 个人想逛的逛、想先回民宿洗漱歇息的随时回。',
+        price: '免费',
+        tags: ['家门口景点', '零通勤成本', '可回民宿小憩']
+      },
+      {
+        id: 'd1-4', map: 'gz', day: 'd1', order: '4', optional: false,
+        name: '永兴烧腊（文化公园街坊斩料神店）',
+        searchKey: '永兴烧腊 梯云东路 广州',
+        short: '永兴烧腊斩料',
+        category: '烧腊斩料',
+        timeSlot: 'Day 1 · 16:25 卡点斩烧鹅',
+        lon: 113.2485, lat: 23.1116,
+        area: '荔湾 · 梯云东路',
+        address: '荔湾区梯云东路 21 号-4 号铺（6/8 号线文化公园站 E 口步行 3 分钟）',
+        transit: '从沙面/黄沙步行约 10 分钟，或 6 号线 2 站到文化公园 E 口',
+        mustEat: '脆皮烧鹅（下庄）、蜜汁叉烧、化皮烧肉（无堂食纯外带，8 人直接斩 1 只烧鹅 + 2 斤叉烧带回客厅当夜宵！）',
+        tips: '下午市 16:30 准时开卖、卖完即止！派 2 个人 16:20 去排最省事，斩完热乎乎带去晚餐或先放民宿。',
+        price: '人均 ¥30–45',
+        tags: ['下午16:30开市', '烧鹅叉烧必买', '江景客厅夜宵王']
+      },
+      {
+        id: 'd1-5', map: 'gz', day: 'd1', order: '5', optional: false,
+        name: '向群饭店（龙津东路总店）+ 超记煲仔饭',
+        searchKey: '向群饭店 龙津东路 广州',
+        short: '向群粤菜+超记',
+        category: '粤菜煲仔饭',
+        timeSlot: 'Day 1 · 17:30 错峰正餐',
+        lon: 113.2552, lat: 23.1213,
+        area: '荔湾 · 龙津东路',
+        address: '向群饭店：龙津东路 853 号 / 超记煲仔饭：龙津东路（步行 3 分钟）',
+        transit: '从文化公园/民宿打车约 8–10 分钟（2 辆车），或 1 号线西门口站步行 6 分钟',
+        mustEat: '向群招牌葱油淋鸡、豉油皇鹅肠、酿尖椒、椒盐九肚鱼、啫啫煲；吃完顺手在超记打包 2 煲窝蛋牛肉/腊味煲仔饭！',
+        tips: '8 个人吃传统大镬气粤菜最爽，能点满满一桌！务必 17:15 左右第一批入座避开元旦晚高峰。',
+        price: '人均 ¥75–95',
+        tags: ['8人大桌绝配', '葱油鸡封神', '顺路打包煲仔饭']
+      },
+      {
+        id: 'd1-6', map: 'gz', day: 'd1', order: '6', optional: false,
+        name: '同福东路糖水炖汤：芬芳甜品 & 安乐炖品',
+        searchKey: '芬芳甜品 同福东路 广州',
+        short: '芬芳糖水+安乐炖汤',
+        category: '糖水炖品',
+        timeSlot: 'Day 1 · 20:00 糖水/夜宵',
+        lon: 113.2728, lat: 23.1058,
+        area: '海珠 · 同福东路（市二宫）',
+        address: '芬芳甜品：同福东路 619 号 / 安乐炖品：同福东路 582 号（营业至 22:30–23:00）',
+        transit: '从龙津东路打车过人民桥约 12 分钟；吃完打车 12 分钟回如意坊民宿',
+        mustEat: '芬芳：糖不甩、香芋西米露、杨枝甘露、煎饺；安乐：原只椰子竹丝鸡炖汤（完全不排文明路达扬长队！）',
+        tips: '如果不愿过江，也可以直接去西华路「沙湾甜品」或回民宿叫外卖送到江景客厅吃！',
+        price: '人均 ¥25–35',
+        tags: ['本地糖水食堂', '达扬完美平替', '营业到深夜']
+      },
+      {
+        id: 'd2-1', map: 'gz', day: 'd2', order: '1', optional: false,
+        name: '陈家祠（广东民间工艺博物馆）',
+        searchKey: '陈家祠 广州',
+        short: '陈家祠',
+        category: '顺路景点',
+        timeSlot: 'Day 2 · 10:00 民宿出发',
+        lon: 113.2456, lat: 23.1259,
+        area: '荔湾 · 中山七路',
+        address: '荔湾区中山七路恩龙里 34 号（1/8 号线陈家祠站 D 口）',
+        transit: '从哇塞小屋打车约 8 分钟，或 1 号线黄沙站坐 2 站直达陈家祠站',
+        mustEat: '岭南建筑巅峰（三雕二塑绝美），逛 1–1.5 小时刚刚好——最关键的是出门往北走 5 分钟就是全广州小吃密度最高的西华路！',
+        tips: '一定要提前 1–3 天在「广东民间工艺博物馆」公众号约 1.2 上午门票（¥10）！10 点从民宿出发 10:15 进馆最舒服。',
+        price: '门票 ¥10',
+        tags: ['Locality满分', '提前预约门票', '出门即西华路']
+      },
+      {
+        id: 'd2-2', map: 'gz', day: 'd2', order: '2', optional: false,
+        name: '西华路老广美食带：芳记肠粉 + 沙湾甜品 + 伍湛记',
+        searchKey: '芳记小食店 西华路 广州',
+        short: '西华路+伍湛记',
+        category: '肠粉糖水',
+        timeSlot: 'Day 2 · 11:30 – 13:30 午餐扫街',
+        lon: 113.2508, lat: 23.1320,
+        area: '荔湾 · 西华路 & 龙津中路',
+        address: '芳记：西华路 280 号 / 沙湾甜品：第一津街 33 号 / 伍湛记：龙津中路 334 号',
+        transit: '从陈家祠北门步行 5–7 分钟直达西华路，全部连成一线',
+        mustEat: '芳记传统布拉牛肉肠粉；沙湾甜品现撞姜撞奶 & 凤凰炒奶糊；南侧伍湛记三元及第粥 + 南乳咸煎饼',
+        tips: '今天中午用「肠粉 + 及第粥 + 炒奶糊」轻装扫街，下午逛街不犯困、晚上留胃给脆肉鲩大餐！',
+        price: '人均 ¥30–45',
+        tags: ['陈家祠步行5分', '布拉肠+炒奶糊', '及第粥+咸煎饼']
+      },
+      {
+        id: 'd2-3', map: 'gz', day: 'd2', order: '3', optional: false,
+        name: '动漫星城（公园前地铁站地下二次元大本营）',
+        searchKey: '动漫星城 公园前 广州',
+        short: '动漫星城',
+        category: '二次元购物',
+        timeSlot: 'Day 2 · 14:00 – 17:15 逛谷/自由分流',
+        lon: 113.2644, lat: 23.1257,
+        area: '越秀 · 公园前（人民公园地下）',
+        address: '越秀区吉祥路 1 号（1/2 号线公园前站 F/H/K 口无缝直通，10:00–22:00）',
+        transit: '从陈家祠/西门口坐 1 号线仅 2 站（5 分钟）直达公园前！且距今晚脆肉鲩老店步行仅 5 分钟！',
+        mustEat: '东区 B2 有日本正版 Animate 广州店（E2048-2053），西区 B2/B3 满层谷子/手办/模型/三坑服饰，华南吃谷圣地',
+        tips: '✨ 完美分流点：不逛二次元的朋友可在隔壁北京路老街/人民公园喝咖啡歇脚；想去库洛咖啡的小分队可此时出发，17:30 回来汇合吃鱼！',
+        price: '自由购物',
+        tags: ['Animate广州店', '1号线直达', '距脆肉鲩步行5分']
+      },
+      {
+        id: 'd2-opt-kuro', map: 'gz', day: 'opt', order: '选', optional: true,
+        name: '【可选分流】库洛咖啡店 KURO CAFE（鸣潮/战双总部店）',
+        searchKey: '天河智慧城时代E-PARK二期 库洛咖啡',
+        short: '选·库洛咖啡(远)',
+        category: '二次元打卡',
+        timeSlot: 'Day 2 · 14:00 – 17:00 小分队支线',
+        lon: 113.2935, lat: 23.1378,
+        area: '天河区 · 天河智慧城（距老城约 15km）',
+        address: '天河区高唐路天河智慧城时代 E-PARK 二期 10 栋一层（库洛游戏新总部）',
+        transit: '21 号线「天河智慧城站 C 口」步行即达。从公园前出发：地铁约 45–50 分钟 / 打车约 35–40 分钟（往返约 1.5–2 小时）',
+        mustEat: '《鸣潮》《战双帕弥什》官方主题饮品、甜点与总部限定周边打卡',
+        tips: '⚠️ 日常无需复杂预约，但元旦若碰上版本快闪/新品首发可能现场派手环或验游戏 UID！去前务必查一眼「库街区」公告；若时间紧直接跳过留在动漫星城逛更轻松。',
+        price: '人均 ¥50–120',
+        tags: ['往返1.5-2h', '可分头行动', '去前查库街区公告']
+      },
+      {
+        id: 'd2-4', map: 'gz', day: 'd2', order: '4', optional: false,
+        name: '顺得来私厨 · 正宗中山脆肉鲩（一鱼六吃！）',
+        searchKey: '顺得来私厨 广大一巷 广州',
+        short: '顺得来脆肉鲩★',
+        category: '正宗脆肉鲩',
+        timeSlot: 'Day 2 · 17:30 全员汇合重头戏',
+        lon: 113.2666, lat: 23.1243,
+        area: '越秀 · 公园前/广大一巷',
+        address: '越秀区中山五路广大一巷 31 号（五月花商业广场后面，公园前站 E 口步行约 400m）',
+        transit: '从动漫星城出站步行仅 5 分钟！吃饱直接坐 1 号线 4 站回黄沙/如意坊民宿，Locality 天花板！',
+        mustEat: '整条现劏 7–8 斤中山水库脆肉鲩「一鱼六吃」：泉水灼无骨鱼片（爽脆弹牙！）、豉汁蒸鱼腩、煎焗鱼骨腩、韭黄鱼胶、鱼茸粥、再加份葱花捞面',
+        tips: '🔥 必看：正宗脆肉鲩都是 6 斤起整条点，8 个人刚好完美驾驭！务必提前 2–3 天电话订 1.2 晚 17:30 的 8 人大台并预留大鱼！（备选：芳村「鱼之鱼醉·中山脆肉鲩」，距民宿打车 12 分钟）',
+        price: '人均 ¥85–110',
+        tags: ['必须提前订位', '8人一鱼六吃绝配', '距动漫星城5分钟']
+      },
+      {
+        id: 'd2-5', map: 'gz', day: 'd2', order: '5', optional: false,
+        name: '文明路糖水收尾：百花甜品 / 玫瑰甜品',
+        searchKey: '百花甜品 文明路 广州',
+        short: '文明路糖水',
+        category: '糖水炖品',
+        timeSlot: 'Day 2 · 19:45 饭后糖水',
+        lon: 113.2718, lat: 23.1214,
+        area: '越秀 · 文明路',
+        address: '越秀区文明路 210 号（百花）/ 文明路 218 号（玫瑰）',
+        transit: '从顺得来步行约 8–10 分钟即达文明路，吃完从北京路站坐 6 号线 4 站直回如意坊民宿！',
+        mustEat: '百花：凤凰奶糊、芝麻杏仁双拼、红豆沙；玫瑰：杏仁豆腐、椰汁芋头糕、凤凰奶糊',
+        tips: '逛完吃完顺手坐 6 号线一车直达如意坊回家早点睡，为明天（Day 3）早起去顺德攒体力！',
+        price: '人均 ¥15–22',
+        tags: ['6号线直回民宿', '老字号双雄', '早睡备战顺德']
+      },
+      {
+        id: 'd4-1', map: 'gz', day: 'd4', order: '茶', optional: false,
+        name: '西关老字号早茶（Day 2 或 Day 4 早起组任选）',
+        searchKey: '广州酒家 文昌南路总店',
+        short: '广州酒家/莲香楼早茶',
+        category: '早茶手信',
+        timeSlot: 'Day 2 或 Day 4 · 08:00–08:30（免排队）',
+        lon: 113.2452, lat: 23.1152,
+        area: '荔湾 · 文昌南路 / 第十甫路',
+        address: '广州酒家（文昌南路 2 号总店）或 莲香楼（第十甫路 67 号楼上茶市）',
+        transit: '从哇塞小屋步行约 10–12 分钟，或打车起步价 4 分钟',
+        mustEat: '水晶虾饺皇、传统叉烧包、蟹籽干蒸烧卖、古法马拉糕、凤爪；莲香楼一楼顺手买鸡仔饼、老婆饼、腊肠当返程手信！',
+        tips: '💡 避排队铁律：早起吃早茶务必 08:00–08:30 进场（第一轮秒入！）。若起不来，长寿路恒宝广场「稻香酒家」翻台快且几乎不排长队。',
+        price: '人均 ¥65–90',
+        tags: ['早8点秒进', '距民宿步行10分', '顺手买手信']
+      },
+      {
+        id: 'sd-1', map: 'sd', day: 'd3', order: '1', optional: false,
+        name: '容边排骨饭（容桂天河路总店）',
+        searchKey: '容边排骨饭 容桂天河路 顺德',
+        short: '容边排骨饭',
+        category: '顺德早午餐',
+        timeSlot: 'Day 3 · 09:30 顺德第一顿',
+        lon: 113.2885, lat: 22.7732,
+        area: '顺德 · 容桂老街',
+        address: '顺德区容桂街道天河路 7 号',
+        transit: '08:30 从如意坊民宿拼 2 辆网约车走广珠西线直达（约 50 分钟，人均 ~¥30！比坐城际快 45 分钟）',
+        mustEat: '即点即蒸蒜香排骨饭、蒸粉肠、老火例汤（市井大排档环境，肉汁爆浆超香）',
+        tips: '8 人别一人点一碗把肚子填满！点 4 份排骨饭 + 2 份粉肠 + 例汤分着吃，留肚子给中午桑拿鸡。',
+        price: '人均 ¥25–35',
+        tags: ['顺德市井传奇', '避开红星光发长龙', '现蒸爆汁']
+      },
+      {
+        id: 'sd-2', map: 'sd', day: 'd3', order: '2', optional: false,
+        name: '正嘢家 / 凤品居 · 顺德桑拿鸡（容桂街坊店）',
+        searchKey: '正嘢家 桑拿鸡 容桂合新路 顺德',
+        short: '容桂桑拿鸡',
+        category: '顺德正餐',
+        timeSlot: 'Day 3 · 11:30 错峰午餐',
+        lon: 113.2782, lat: 22.7764,
+        area: '顺德 · 容桂合新路/文昌路',
+        address: '正嘢家：容桂合新路 6 号 / 凤品居：容桂文昌路与合新路交叉口',
+        transit: '从容边排骨饭打车约 6 分钟',
+        mustEat: '现切农家走地鸡项（蒸汽桑拿 3 分钟皮爽肉嫩）、无骨脆鱼片、丝瓜虫草花、锅底吸收鸡汁的鲜甜靓粥',
+        tips: '提前半天电话确认 8 人大桌，11:30 刚过早饭点就开吃，完全避开 12:30 排队潮！',
+        price: '人均 ¥65–85',
+        tags: ['一锅两吃', '鸡有鸡味', '本地人常去']
+      },
+      {
+        id: 'sd-3', map: 'sd', day: 'd3', order: '3', optional: false,
+        name: '容桂渔人码头（德胜河畔消食散步）',
+        searchKey: '容桂渔人码头 顺德',
+        short: '容桂渔人码头',
+        category: '顺路消食',
+        timeSlot: 'Day 3 · 13:15 – 14:30 吹风逛街',
+        lon: 113.2680, lat: 22.7852,
+        area: '顺德 · 容桂德胜河南岸',
+        address: '顺德区容桂街道滨河路渔人码头',
+        transit: '从桑拿鸡打车约 8 分钟',
+        mustEat: '蓝白灯塔、老旧食品厂涂鸦街、江边吹风买杯咖啡慢慢消食，准备过德胜大桥去大良吃下半场！',
+        tips: '吃完两顿正好需要走走路消化 1 小时，顺路北上过桥无缝衔接大良。',
+        price: '免费',
+        tags: ['德胜河畔', '老码头慢逛', '顺路过桥']
+      },
+      {
+        id: 'sd-4', map: 'sd', day: 'd3', order: '4', optional: false,
+        name: '金榜欢记牛乳（大良金榜上街双皮奶）',
+        searchKey: '金榜欢记牛乳 顺德大良',
+        short: '金榜欢记双皮奶',
+        category: '顺德糖水',
+        timeSlot: 'Day 3 · 15:00 水牛奶下午茶',
+        lon: 113.2512, lat: 22.8330,
+        area: '顺德 · 大良金榜老街',
+        address: '顺德区大良街道金榜上街 19 号（近清晖园/大良钟楼站）',
+        transit: '从容桂渔人码头打车过德胜大桥约 15 分钟',
+        mustEat: '厚奶皮水牛奶双皮奶、冰冻纯水牛奶、现炸牛奶、金榜牛乳片（可当伴手礼）',
+        tips: '流动性极快，完美避开华盖路民信/仁信总店动辄 40 分钟长队！顺路可逛清晖园外围青石板老巷。',
+        price: '人均 ¥18–28',
+        tags: ['正宗水牛奶', '买即走不排长龙', '顺逛金榜老街']
+      },
+      {
+        id: 'sd-opt-fish', map: 'sd', day: 'opt', order: '选', optional: true,
+        name: '【可选加餐】肥光鱼生（大良深巷老字号）',
+        searchKey: '肥光鱼生 连源二路 顺德',
+        short: '选·肥光鱼生',
+        category: '顺德鱼生',
+        timeSlot: 'Day 3 · 16:30 若爱吃鱼生顺路切一盘',
+        lon: 113.2592, lat: 22.8258,
+        area: '顺德 · 大良连源二路居民区',
+        address: '顺德区大良街道连源二路五街 3 号（深巷无大招牌）',
+        transit: '从金榜上街打车约 6 分钟',
+        mustEat: '薄如蝉翼顺德鱼生（配十余种传统佐料）、椒盐鱼骨、鱼头粥',
+        tips: '8 个人里如果有人不吃生鱼片，可以只点 1 条鱼尝鲜或跳过，直接把肚子留给 17:30 的粥底火锅！',
+        price: '人均 ¥60–90',
+        tags: ['深巷无招牌老店', '薄切一鱼三吃', '看队伍接受度']
+      },
+      {
+        id: 'sd-5', map: 'sd', day: 'd3', order: '5', optional: false,
+        name: '丰尔粥食 · 正宗顺德毋米粥底火锅（重头戏！）',
+        searchKey: '丰尔粥食 云盛路 顺德',
+        short: '丰尔粥底火锅★',
+        category: '粥底火锅',
+        timeSlot: 'Day 3 · 17:30 顺德收官大餐',
+        lon: 113.2932, lat: 22.8112,
+        area: '顺德 · 大良云盛路（近欢乐海岸/顺德学院站）',
+        address: '顺德区大良街道云盛路 13 号',
+        transit: '从大良老城打车约 10 分钟；吃完直接拼 2 辆车 50 分钟回如意坊民宿（或打车 8 分钟到顺德学院站坐 12 分钟城际回广州南站）！',
+        mustEat: '无米粒绵滑毋米粥底：按顺序先涮海鲜白贝/鲜虾 → 手打鲜牛肉/猪肉丸 → 无骨鱼片/顺德鱼腐 → 油条青菜，最后一人喝两碗精华粥！',
+        tips: '🔥 必去！本地口碑极佳且避开大良商圈总店 2 小时排队长龙；8 个人点满海鲜牛肉鱼腐人均才七八十，体验封神！',
+        price: '人均 ¥70–90',
+        tags: ['圆梦粥底火锅', '本地口碑免长排', '返程最顺路']
+      },
+    ];
+
+    const TIMELINE = [
+      {
+        dayId: 'd1', title: 'Day 1 · 2027.01.01（周五）', subtitle: 'CA8349 落地 → 全步行圈吃透老西关 + 江景客厅烧鹅夜宵局',
+        badge: 'Locality：全程围绕民宿步行 5–12 分钟',
+        items: [
+          { time: '10:35 – 12:00', title: '白云机场 T3 落地 → 拼 2 辆车直达「哇塞小屋」放行李', spotId: 'home', transit: '网约车 45–55 分 · 人均~¥35', desc: 'T3 无 3 号线直通，8 人拖箱别折腾地铁换乘。提前联系房东 12:00 放行李，轻装出门开吃。' },
+          { time: '12:30 – 13:20', title: '吴财记面家（百年西关深巷竹升云吞面）', spotId: 'd1-1', transit: '步行 8 分钟', desc: '点鲜肉云吞面 + 锦卤炸云吞 + 牛腩捞面，8 人分食垫胃，留肚子扫街。' },
+          { time: '13:30 – 14:30', title: '宝华路小吃双绝：陈添记爽鱼皮 + 顺记手打雪糕', spotId: 'd1-2', transit: '步行 7 分钟', desc: '两家店隔 2 分钟，顺路还能在巷口买碗林林牛杂，直接解锁两项老广小吃+甜品。' },
+          { time: '14:30 – 16:15', title: '永庆坊 / 恩宁路骑楼 / 沙面岛慢逛消食', spotId: 'd1-3', transit: '步行 5–10 分钟', desc: '都在民宿旁边，想拍照逛老街的逛、坐早班机困了的随时步行 5 分钟回民宿补觉。' },
+          { time: '16:25 – 16:50', title: '卡点去「永兴烧腊」斩脆皮烧鹅 & 蜜汁叉烧', spotId: 'd1-4', transit: '步行 10 分钟 / 6号线 2站', desc: '16:30 下午市准时开斩！派 2 位先锋去斩 1 只烧鹅 + 2 斤叉烧，当晚回客厅加菜/夜宵绝配。' },
+          { time: '17:30 – 19:30', title: '晚餐：向群饭店（招牌葱油鸡+老广镬气粤菜）', spotId: 'd1-5', transit: '打车 8 分钟', desc: '8 人大圆桌点满葱油鸡、豉油鹅肠、酿尖椒、椒盐九肚鱼；顺路在隔壁「超记煲仔饭」打包 2 煲窝蛋牛肉饭。' },
+          { time: '20:00+', title: '夜宵二选一：过江去「芬芳甜品+安乐炖品」或回客厅江景夜宵', spotId: 'd1-6', transit: '打车 12 分钟', desc: '去同福东路喝椰子竹丝鸡炖汤 + 糖不甩（完全不排达扬长队），或直接拎烧鹅糖水回 4 房江景客厅开夜宵局！' },
+        ]
+      },
+      {
+        dayId: 'd2', title: 'Day 2 · 2027.01.02（周六）', subtitle: '10:00 懒觉出门 → 陈家祠 + 西华路 → 下午二次元分流 → 顺得来正宗脆肉鲩',
+        badge: 'Locality：地铁 1 号线一条直线（黄沙→陈家祠→公园前），零折返',
+        items: [
+          { time: '08:15（可选）', title: '早起小分队：步行去广州酒家 / 莲香楼喝老西关早茶', spotId: 'd4-1', transit: '步行 10 分钟', desc: '睡不着的队员 8:15 进场免排队喝一盅两件；睡懒觉的队员安心睡到 9:30，10:00 全员楼下集合！' },
+          { time: '10:00 – 11:30', title: '陈家祠（岭南建筑巅峰，提前约 ¥10 门票）', spotId: 'd2-1', transit: '打车 8 分钟 / 1号线 2站', desc: '逛 1–1.5 小时恰到好处，体量适中不累腿，出门就是全广州最强老城小吃街。' },
+          { time: '11:30 – 13:30', title: '西华路 + 龙津中路街坊扫街午餐', spotId: 'd2-2', transit: '出陈家祠步行 5 分钟', desc: '芳记布拉牛肉肠粉 → 沙湾甜品姜撞奶/凤凰炒奶糊 → 伍湛记三元及第粥 + 咸煎饼，清清爽爽吃遍传统粉粥糖水。' },
+          { time: '14:00 – 17:15', title: '【主力线】公园前「动漫星城」逛谷 / Animate 购物', spotId: 'd2-3', transit: '1号线 2站（5分钟）', desc: '逛完西华路 1 号线 5 分钟直达动漫星城。不逛二次元的队友可在隔壁北京路老街/人民公园喝咖啡歇脚。' },
+          { time: '14:00 – 17:00', title: '【可选分流线】库洛咖啡店 KURO CAFE 打卡（鸣潮/战双）', spotId: 'd2-opt-kuro', transit: '单程地铁 45–50分 / 打车 35–40分', desc: '极度想打卡的队员可于 14:00 从公园前出发去天河智慧城（21号线C口），逛完 16:45 返程，17:30 刚好回公园前吃脆肉鲩！觉得远直接不去。' },
+          { time: '17:30 – 19:30', title: '★ 晚餐重头戏：顺得来私厨 · 正宗中山脆肉鲩一鱼六吃', spotId: 'd2-4', transit: '距动漫星城步行 5 分钟！', desc: '8 人全员汇合！提前电话预留 7–8 斤脆肉鲩：泉水灼鱼片 + 豉汁蒸鱼腩 + 煎焗头尾骨 + 韭黄鱼胶 + 鱼茸粥，鲜脆封神！' },
+          { time: '19:45 – 21:00', title: '文明路「百花 / 玫瑰甜品」喝糖水 → 6 号线直回民宿早睡', spotId: 'd2-5', transit: '步行 8 分钟 → 6号线 4站回如意坊', desc: '吃完糖水从北京路站坐 6 号线一车直回如意坊，今晚早点休息备战明天早起顺德！' },
+        ]
+      },
+      {
+        dayId: 'd3', title: 'Day 3 · 2027.01.03（周日 · 早起日）', subtitle: '顺德一日觅食闭环（容桂进 → 大良出）：排骨饭 + 桑拿鸡 + 水牛奶 + 毋米粥底火锅',
+        badge: 'Locality：由南向北单向穿越顺德不走回头路，8 人拼 2 车人均仅 ~¥30/程',
+        items: [
+          { time: '08:30 – 09:25', title: '如意坊民宿出发 → 拼 2 辆网约车直奔顺德容桂', spotId: 'sd-1', transit: '广珠西线 ~50 分钟 · 人均~¥30', desc: '强烈推荐拼车！比 8 个人倒 3 趟地铁+城际快 45 分钟，直接送到店门口（备选：广州南站城际 17 分钟至容桂站）。' },
+          { time: '09:30 – 10:45', title: '容边排骨饭（容桂天河路总店）', spotId: 'sd-1', transit: '直达', desc: '顺德传奇市井蒸排骨饭 + 蒸粉肠 + 例汤，8 人合点 4 份尝鲜不占肚。' },
+          { time: '11:30 – 13:00', title: '容桂正宗桑拿鸡（正嘢家 / 凤品居）', spotId: 'sd-2', transit: '打车 6 分钟', desc: '现切鸡项桑拿蒸 3 分钟锁汁，吃完鸡肉和鱼片喝锅底吸收精华的鸡汁粥，鲜掉眉毛！' },
+          { time: '13:15 – 14:30', title: '容桂渔人码头江边散步消食', spotId: 'sd-3', transit: '打车 8 分钟', desc: '德胜河南岸蓝白灯塔、老食品厂街区慢逛拍照，正好消化中午两顿硬菜。' },
+          { time: '15:00 – 16:15', title: '大良金榜上街 · 欢记牛乳（水牛奶双皮奶 + 炸牛奶）', spotId: 'sd-4', transit: '打车过桥 15 分钟', desc: '避开华盖路民信总队长龙，在青石板老街买即走喝厚奶皮双皮奶、冰冻水牛奶，顺买牛乳片手信。' },
+          { time: '16:30（可选）', title: '【可选加餐】肥光鱼生（大良深巷老字号）', spotId: 'sd-opt-fish', transit: '打车 6 分钟', desc: '如果全员能接受顺德淡水鱼生，趁 16:30 刚开晚市错峰切一条尝鲜；不吃生鱼片则直接去下一站喝粥底火锅！' },
+          { time: '17:30 – 19:45', title: '★ 顺德收官重头戏：丰尔粥食 · 正宗毋米粥底火锅', spotId: 'sd-5', transit: '打车 10 分钟', desc: '无米粒绵滑粥水依次涮白贝海鲜、手打牛肉丸、无骨鱼片、顺德鱼腐，最后喝两碗精华粥！吃完拼车 50 分钟直回民宿（或 8 分钟去顺德学院站坐城际）。' },
+        ]
+      },
+      {
+        dayId: 'd4', title: 'Day 4 · 2027.01.04（周一 · 自由返程日）', subtitle: '不设强制行程，按各自航班自由早茶、买手信、退房赴机场',
+        badge: '中午返程 10:30 出发 ｜ 下午/晚班返程可在沙面/永庆坊慢逛寄存行李',
+        items: [
+          { time: '08:00 – 10:00（自由）', title: '还没喝早茶的队员：步行去广州酒家 / 莲香楼 / 恒宝稻香', spotId: 'd4-1', transit: '步行 10 分钟', desc: '莲香楼一楼顺手买鸡仔饼、老婆饼、广式腊肠当手信；睡懒觉的直接退房即可。' },
+          { time: '11:30 – 返程', title: '民宿退房寄存行李 → 分批前往白云机场 / 广州南站', spotId: 'home', transit: '打车赴白云机场约 50–60 分钟', desc: '注意核对各自航班在白云 T2 还是 T3！下午/晚班返程的队员可以把行李寄存在房东处，在沙面/永庆坊喝杯咖啡后从容出发。' },
+        ]
+      }
+    ];
+
+    const MUST_EATS = [
+      { id: 'm1', name: '正宗中山脆肉鲩（一鱼六吃）', where: 'Day 2 晚 · 顺得来私厨', spotId: 'd2-4' },
+      { id: 'm2', name: '顺德毋米粥底火锅', where: 'Day 3 晚 · 丰尔粥食', spotId: 'sd-5' },
+      { id: 'm3', name: '顺德桑拿鸡（一锅两吃）', where: 'Day 3 午 · 容桂正嘢家/凤品居', spotId: 'sd-2' },
+      { id: 'm4', name: '水牛奶双皮奶 & 炸牛奶', where: 'Day 3 午 · 金榜欢记牛乳', spotId: 'sd-4' },
+      { id: 'm5', name: '容边现蒸排骨饭', where: 'Day 3 早 · 容边排骨饭总店', spotId: 'sd-1' },
+      { id: 'm6', name: '竹升云吞面 + 锦卤炸云吞', where: 'Day 1 午 · 吴财记面家', spotId: 'd1-1' },
+      { id: 'm7', name: '脆皮烧鹅 & 蜜汁叉烧斩料', where: 'Day 1 傍晚 · 永兴烧腊', spotId: 'd1-4' },
+      { id: 'm8', name: '老广葱油鸡 & 瓦煲煲仔饭', where: 'Day 1 晚 · 向群 + 超记', spotId: 'd1-5' },
+      { id: 'm9', name: '传统布拉肠粉 & 三元及第粥', where: 'Day 2 午 · 芳记 + 伍湛记', spotId: 'd2-2' },
+      { id: 'm10', name: '老广糖水（炒奶糊/糖不甩）', where: 'Day 1/2 · 沙湾/芬芳/百花', spotId: 'd1-6' },
+      { id: 'm11', name: '祖传爽鱼皮 + 手打椰子雪糕', where: 'Day 1 午 · 陈添记 + 顺记', spotId: 'd1-2' },
+      { id: 'm12', name: '老西关传统早茶一盅两件', where: 'Day 2/4 早 · 广州酒家/莲香楼', spotId: 'd4-1' },
+    ];
+
+    // =========================================================
+    // 2. GEO PROJECTION & GEOMETRY
+    // =========================================================
+    const BOUNDS = {
+      gz: { minLon: 113.228, maxLon: 113.302, minLat: 23.094, maxLat: 23.144 },
+      sd: { minLon: 113.238, maxLon: 113.326, minLat: 22.756, maxLat: 22.845 },
+    };
+    function project(mapKey, lon, lat) {
+      const b = BOUNDS[mapKey];
+      const padX = 56, padY = 48;
+      const w = 920 - padX * 2, h = 620 - padY * 2;
+      return [
+        Math.round((padX + ((lon - b.minLon) / (b.maxLon - b.minLon)) * w) * 10) / 10,
+        Math.round((padY + ((b.maxLat - lat) / (b.maxLat - b.minLat)) * h) * 10) / 10
+      ];
+    }
+    function ptsToPath(mapKey, coords) {
+      return coords.map((c, i) => {
+        const [x, y] = project(mapKey, c[0], c[1]);
+        return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+      }).join(' ');
+    }
+
+    const GZ_RIVER_MAIN = [
+      [113.228, 23.112], [113.235, 23.106], [113.244, 23.108], [113.253, 23.109],
+      [113.264, 23.112], [113.275, 23.113], [113.288, 23.113], [113.302, 23.112]
+    ];
+    const GZ_RIVER_SOUTH = [[113.235, 23.106], [113.240, 23.100], [113.244, 23.094]];
+    const GZ_METRO_LINE1 = [
+      [113.240, 23.111], [113.243, 23.119], [113.246, 23.126], [113.255, 23.125],
+      [113.264, 23.126], [113.275, 23.126], [113.286, 23.126]
+    ];
+    const GZ_STATIONS = [
+      { name: '如意坊(6/11)', lon: 113.236, lat: 23.114 },
+      { name: '黄沙(1/6)', lon: 113.240, lat: 23.110 },
+      { name: '长寿路(1)', lon: 113.243, lat: 23.119 },
+      { name: '陈家祠(1/8)', lon: 113.246, lat: 23.127 },
+      { name: '彩虹桥(8/11)', lon: 113.248, lat: 23.134 },
+      { name: '西门口(1)', lon: 113.255, lat: 23.126 },
+      { name: '文化公园(6/8)', lon: 113.250, lat: 23.109 },
+      { name: '公园前(1/2)', lon: 113.264, lat: 23.128 },
+      { name: '北京路(6)', lon: 113.269, lat: 23.119 },
+      { name: '市二宫(2)', lon: 113.270, lat: 23.106 },
+    ];
+    const GZ_DISTRICTS = [
+      { name: '荔湾 · 老西关（核心步行圈）', lon: 113.242, lat: 23.139 },
+      { name: '越秀 · 公园前/北京路', lon: 113.272, lat: 23.136 },
+      { name: '海珠 · 同福路', lon: 113.275, lat: 23.099 },
+    ];
+    const SD_RIVER = [
+      [113.238, 22.796], [113.254, 22.793], [113.268, 22.789],
+      [113.284, 22.793], [113.302, 22.794], [113.326, 22.792]
+    ];
+    const SD_STATIONS = [
+      { name: '大良钟楼(3号线)', lon: 113.255, lat: 22.837 },
+      { name: '顺德欢乐海岸(3号线)', lon: 113.288, lat: 22.806 },
+      { name: '城际·顺德学院站 (回广州南12分)', lon: 113.314, lat: 22.808, highlight: true },
+      { name: '城际·容桂站 (广州南来17分)', lon: 113.308, lat: 22.768, highlight: true },
+    ];
+    const SD_DISTRICTS = [
+      { name: '大良老城（金榜 / 清晖园）', lon: 113.255, lat: 22.842 },
+      { name: '大良东（欢乐海岸）', lon: 113.297, lat: 22.823 },
+      { name: '容桂老街区（早午餐+桑拿鸡）', lon: 113.268, lat: 22.763 },
+    ];
+
+    // =========================================================
+    // 3. STATE & HELPERS
+    // =========================================================
+    const STORE_KEY = 'gz_ny2027_must_eat_v1';
+    let doneSet = new Set();
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      if (Array.isArray(raw)) doneSet = new Set(raw);
+    } catch (_) {}
+
+    let state = {
+      activeDay: 'all',
+      activeMap: 'gz',
+      timelineFilter: 'all',
+      showRoute: true,
+      showOptional: true,
+      selectedId: 'home',
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`已复制：${text}`)).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`已复制：${text}`); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function getVisibleSpots() {
+      return SPOTS.filter(s => {
+        if (s.map !== state.activeMap) return false;
+        if (!state.showOptional && s.optional) return false;
+        if (s.day === 'home') return true;
+        if (state.activeDay === 'all') return true;
+        if (state.activeDay === 'd2' && (s.id === 'd2-opt-kuro' || s.id === 'd4-1')) return true;
+        if (state.activeDay === 'd3' && s.id === 'sd-opt-fish') return true;
+        return s.day === state.activeDay;
+      });
+    }
+
+    // =========================================================
+    // 4. RENDERERS
+    // =========================================================
+    function renderControls() {
+      const tabsEl = document.getElementById('day-tabs');
+      tabsEl.innerHTML = DAY_TABS.map(d =>
+        `<button data-day="${d.id}" class="btn ${state.activeDay === d.id ? 'btn-primary' : ''}">${d.label}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.day;
+          const meta = DAY_TABS.find(x => x.id === id);
+          state.activeDay = id;
+          state.activeMap = meta.map;
+          state.zoom = 1; state.panX = 0; state.panY = 0;
+          const vis = getVisibleSpots().filter(s => s.day !== 'home');
+          state.selectedId = vis.length ? vis[0].id : (state.activeMap === 'gz' ? 'home' : 'sd-1');
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-map-gz').className = `btn ${state.activeMap === 'gz' ? 'btn-primary' : ''}`;
+      document.getElementById('btn-map-sd').className = `btn ${state.activeMap === 'sd' ? 'btn-primary' : ''}`;
+      const meta = DAY_TABS.find(x => x.id === state.activeDay);
+      document.getElementById('map-badge').textContent = state.activeMap === 'gz' ? '广州老城 + 支线' : '顺德一日（容桂/大良）';
+      document.getElementById('map-subtitle').textContent = meta ? meta.desc : '';
+    }
+
+    function applyViewBox() {
+      const svg = document.getElementById('trip-map');
+      const w = 920 / state.zoom, h = 620 / state.zoom;
+      const x = (920 - w) / 2 - state.panX;
+      const y = (620 - h) / 2 - state.panY;
+      svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    }
+
+    function renderMap() {
+      const svg = document.getElementById('trip-map');
+      const isGZ = state.activeMap === 'gz';
+      const spots = getVisibleSpots();
+
+      let html = `
+        <defs>
+          <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="var(--border)" stroke-width="0.6" opacity="0.5"/>
+          </pattern>
+        </defs>
+        <rect x="-400" y="-400" width="1720" height="1420" fill="url(#grid)" />
+      `;
+
+      if (isGZ) {
+        html += `<path d="${ptsToPath('gz', GZ_RIVER_MAIN)}" fill="none" stroke="var(--chart-2)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
+        html += `<path d="${ptsToPath('gz', GZ_RIVER_SOUTH)}" fill="none" stroke="var(--chart-2)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
+        html += `<path d="${ptsToPath('gz', GZ_METRO_LINE1)}" fill="none" stroke="var(--chart-4)" stroke-width="3" opacity="0.28"/>`;
+        const [rx, ry] = project('gz', 113.261, 23.111);
+        html += `<text x="${rx}" y="${ry + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)" opacity="0.85">珠 江</text>`;
+      } else {
+        html += `<path d="${ptsToPath('sd', SD_RIVER)}" fill="none" stroke="var(--chart-2)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>`;
+        const [rx, ry] = project('sd', 113.281, 22.792);
+        html += `<text x="${rx}" y="${ry + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)" opacity="0.85">德 胜 河（北：大良 ｜ 南：容桂）</text>`;
+      }
+
+      (isGZ ? GZ_DISTRICTS : SD_DISTRICTS).forEach(d => {
+        const [x, y] = project(state.activeMap, d.lon, d.lat);
+        html += `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)" opacity="0.35">${d.name}</text>`;
+      });
+
+      (isGZ ? GZ_STATIONS : SD_STATIONS).forEach(st => {
+        const [x, y] = project(state.activeMap, st.lon, st.lat);
+        if (st.highlight) {
+          html += `
+            <g>
+              <rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2.5"/>
+              <text x="${x}" y="${y - 11}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-5)">${st.name}</text>
+            </g>`;
+        } else {
+          html += `
+            <g opacity="0.72">
+              <circle cx="${x}" cy="${y}" r="3.5" fill="var(--muted)"/>
+              <text x="${x}" y="${y + 15}" text-anchor="middle" font-size="12" fill="var(--muted)">M ${st.name}</text>
+            </g>`;
+        }
+      });
+
+      if (isGZ && spots.some(s => s.id === 'd2-opt-kuro')) {
+        const [kx, ky] = project('gz', 113.2935, 23.1378);
+        const [px, py] = project('gz', 113.2644, 23.1257);
+        html += `
+          <rect x="${kx - 108}" y="${ky - 32}" width="170" height="72" rx="10"
+                fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.76"/>
+          <text x="${kx - 98}" y="${ky - 16}" font-size="12" font-weight="600" fill="var(--chart-5)">↗ 东北远途支线 (约15km)</text>
+          <text x="${kx - 98}" y="${ky + 32}" font-size="12" fill="var(--muted)">21号线天河智慧城C口</text>`;
+        if (state.showRoute) {
+          html += `<path d="M ${px} ${py} Q ${(px+kx)/2} ${py - 28} ${kx - 14} ${ky}" fill="none" stroke="var(--chart-5)" stroke-width="2" stroke-dasharray="4 4" opacity="0.65"/>`;
+        }
+      }
+
+      if (state.showRoute) {
+        const groups = isGZ ? (state.activeDay === 'all' ? ['d1', 'd2'] : [state.activeDay]) : ['d3'];
+        groups.forEach(dk => {
+          const lineSpots = spots.filter(s => s.day === dk && !s.optional);
+          if (lineSpots.length >= 2) {
+            const d = lineSpots.map((s, i) => {
+              const [x, y] = project(state.activeMap, s.lon, s.lat);
+              return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+            }).join(' ');
+            html += `<path d="${d}" fill="none" stroke="${DAY_COLORS[dk]}" stroke-width="2.6" stroke-dasharray="6 5" opacity="0.68"/>`;
+          }
+        });
+      }
+
+      const OFFSETS = {
+        'home': [-14, 18], 'd1-1': [14, 16], 'd1-2': [14, -12], 'd1-3': [-14, -12],
+        'd1-4': [14, 16], 'd1-5': [14, -10], 'd1-6': [-14, 16], 'd2-1': [-14, -12],
+        'd2-2': [14, -10], 'd2-3': [-14, -14], 'd2-4': [14, 12], 'd2-5': [14, 14],
+        'd2-opt-kuro': [-14, 4], 'd4-1': [14, 4], 'sd-4': [-12, -16], 'sd-opt-fish': [14, 4],
+      };
+
+      const sorted = [...spots].sort((a, b) => (a.id === state.selectedId ? 1 : b.id === state.selectedId ? -1 : 0));
+      sorted.forEach(s => {
+        const [x, y] = project(state.activeMap, s.lon, s.lat);
+        const isSel = s.id === state.selectedId;
+        const color = DAY_COLORS[s.day];
+        const [ox, oy] = OFFSETS[s.id] || [14, -10];
+        const anchor = ox < 0 ? 'end' : 'start';
+
+        html += `<g class="spot-pin" style="cursor:pointer" data-id="${s.id}">`;
+        if (isSel) html += `<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${color}" stroke-width="2.5" class="pin-pulse"/>`;
+
+        if (s.day === 'home') {
+          html += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="6" fill="${color}" stroke="var(--card)" stroke-width="${isSel ? 3 : 2}"/>`;
+          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-fg)">${s.order}</text>`;
+        } else if (s.optional) {
+          html += `<circle cx="${x}" cy="${y}" r="${isSel ? 13 : 11}" fill="var(--card)" stroke="${color}" stroke-width="2.6" stroke-dasharray="3 2"/>`;
+          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${s.order}</text>`;
+        } else {
+          html += `<circle cx="${x}" cy="${y}" r="${isSel ? 13 : 11}" fill="${color}" stroke="var(--card)" stroke-width="${isSel ? 3 : 2}"/>`;
+          html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-fg)">${s.order}</text>`;
+        }
+
+        const labelW = s.short.length * 12 + 12;
+        const rectX = anchor === 'start' ? x + ox - 4 : x + ox - labelW + 4;
+        const rectY = y + oy - 13;
+        html += `
+          <rect x="${rectX}" y="${rectY}" width="${labelW}" height="20" rx="5"
+                fill="var(--card)" stroke="${isSel ? color : 'var(--border)'}" stroke-width="${isSel ? 1.8 : 1}" opacity="0.95"/>
+          <text x="${x + ox + (anchor === 'start' ? 2 : -2)}" y="${y + oy + 1}" text-anchor="${anchor}"
+                font-size="12" font-weight="${isSel ? '700' : '500'}" fill="var(--fg)">${s.short}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+      applyViewBox();
+      svg.querySelectorAll('.spot-pin').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.selectedId = el.dataset.id;
+          renderMap(); renderDetail(); renderList();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const spot = SPOTS.find(s => s.id === state.selectedId) || getVisibleSpots()[0] || SPOTS[0];
+      const el = document.getElementById('detail-card');
+      const color = DAY_COLORS[spot.day];
+      const amapUrl = `https://ditu.amap.com/search?query=${encodeURIComponent(spot.searchKey || spot.name)}`;
+
+      el.innerHTML = `
+        <div>
+          <div class="row" style="margin-bottom:6px;">
+            <span class="badge" style="background:${color}; color:var(--primary-fg); border-color:${color};">${spot.timeSlot}</span>
+            <span class="badge">${spot.category}</span>
+            <span class="text-xs mono muted">${spot.price}</span>
+          </div>
+          <h3>${spot.name}</h3>
+        </div>
+
+        <div class="detail-box">
+          <strong style="display:block; margin-bottom:3px;">必点 / 玩法亮点</strong>
+          <div>${spot.mustEat}</div>
+        </div>
+        <div class="detail-box">
+          <strong style="display:block; margin-bottom:3px;">8 人实操 & 避排队贴士</strong>
+          <div class="muted">${spot.tips}</div>
+        </div>
+        <div class="text-xs muted col" style="gap:4px;">
+          <div><strong style="color:var(--fg)">地址：</strong>${spot.address}</div>
+          <div><strong style="color:var(--fg)">交通：</strong>${spot.transit}</div>
+        </div>
+        <div class="row">
+          ${spot.tags.map(t => `<span class="badge"># ${t}</span>`).join('')}
+        </div>
+        <div class="row" style="padding-top:10px; border-top:1px solid var(--border);">
+          <a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">高德地图搜店 ↗</a>
+          <button id="copy-name-btn" class="btn">复制店名</button>
+          <button id="copy-addr-btn" class="btn">复制地址</button>
+        </div>
+      `;
+
+      document.getElementById('copy-name-btn').addEventListener('click', () => {
+        copyText(spot.name.replace(/^(民宿据点：|【可选分流】|【可选加餐】)/, ''));
+      });
+      document.getElementById('copy-addr-btn').addEventListener('click', () => copyText(spot.address));
+    }
+
+    function renderList() {
+      const spots = getVisibleSpots();
+      document.getElementById('list-count').textContent = `${spots.length} 处`;
+      const el = document.getElementById('spot-list');
+      el.innerHTML = spots.map(s => {
+        const color = DAY_COLORS[s.day];
+        const numStyle = s.optional
+          ? `border:2px solid ${color}; color:${color}; background:var(--card);`
+          : `background:${color}; color:var(--primary-fg);`;
+        return `
+          <button data-id="${s.id}" class="spot-item ${s.id === state.selectedId ? 'active' : ''}">
+            <span class="spot-num" style="${numStyle}">${s.order}</span>
+            <div style="min-width:0; flex:1;">
+              <div class="between" style="flex-wrap:nowrap;">
+                <span class="text-xs truncate" style="font-weight:700;">${s.name}</span>
+                <span class="text-xs mono muted" style="flex-shrink:0;">${s.price}</span>
+              </div>
+              <div class="text-xs muted truncate">${s.timeSlot} · ${s.area}</div>
+            </div>
+          </button>`;
+      }).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedId = btn.dataset.id;
+          renderMap(); renderDetail(); renderList();
+        });
+      });
+    }
+
+    function renderTimeline() {
+      const filterBtns = document.getElementById('timeline-filter-btns');
+      const opts = [
+        { id: 'all', label: '全部 4 天' },
+        { id: 'd1', label: 'Day 1' },
+        { id: 'd2', label: 'Day 2' },
+        { id: 'd3', label: 'Day 3 顺德' },
+        { id: 'd4', label: 'Day 4 自由' },
+      ];
+      filterBtns.innerHTML = opts.map(o =>
+        `<button data-tf="${o.id}" class="btn ${state.timelineFilter === o.id ? 'btn-primary' : ''}">${o.label}</button>`
+      ).join('');
+      filterBtns.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => { state.timelineFilter = btn.dataset.tf; renderTimeline(); });
+      });
+
+      const days = state.timelineFilter === 'all' ? TIMELINE : TIMELINE.filter(d => d.dayId === state.timelineFilter);
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = days.map(day => {
+        const color = DAY_COLORS[day.dayId];
+        return `
+          <div class="card" style="overflow:hidden;">
+            <div class="day-card-head" style="border-left:4px solid ${color};">
+              <div>
+                <h3>${day.title}</h3>
+                <p class="text-xs muted" style="margin-top:2px;">${day.subtitle}</p>
+              </div>
+              <span class="badge">${day.badge}</span>
+            </div>
+            <div>
+              ${day.items.map(it => `
+                <div class="tl-row">
+                  <div class="tl-time">
+                    <span class="badge mono" style="font-weight:700;">${it.time}</span>
+                    <span class="text-xs muted">${it.transit}</span>
+                  </div>
+                  <div style="flex:1; min-width:0;">
+                    <div class="between" style="margin-bottom:4px; align-items:flex-start;">
+                      <strong class="text-sm">${it.title}</strong>
+                      <button data-locate="${it.spotId}" class="link-btn">地图定位 ↑</button>
+                    </div>
+                    <p class="text-xs muted">${it.desc}</p>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      container.querySelectorAll('button[data-locate]').forEach(btn => {
+        btn.addEventListener('click', () => locateSpot(btn.dataset.locate));
+      });
+    }
+
+    function renderChecklist() {
+      document.getElementById('must-progress').textContent = `${doneSet.size} / ${MUST_EATS.length}`;
+      const grid = document.getElementById('checklist-grid');
+      grid.innerHTML = MUST_EATS.map(item => {
+        const done = doneSet.has(item.id);
+        return `
+          <div class="check-item ${done ? 'done' : ''}">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; min-width:0;">
+              <input type="checkbox" data-mid="${item.id}" ${done ? 'checked' : ''} style="margin-top:3px;" />
+              <div style="min-width:0;">
+                <div class="text-xs dish-title" style="font-weight:700;">${item.name}</div>
+                <div class="text-xs muted">${item.where}</div>
+              </div>
+            </label>
+            <button data-locate="${item.spotId}" class="link-btn">定位</button>
+          </div>`;
+      }).join('');
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) doneSet.add(cb.dataset.mid); else doneSet.delete(cb.dataset.mid);
+          try { localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet])); } catch (_) {}
+          renderChecklist();
+        });
+      });
+      grid.querySelectorAll('button[data-locate]').forEach(btn => {
+        btn.addEventListener('click', () => locateSpot(btn.dataset.locate));
+      });
+    }
+
+    function locateSpot(spotId) {
+      const spot = SPOTS.find(s => s.id === spotId);
+      if (!spot) return;
+      state.activeMap = spot.map;
+      state.activeDay = spot.map === 'sd' ? 'd3' : 'all';
+      if (spot.optional) {
+        state.showOptional = true;
+        document.getElementById('toggle-optional').checked = true;
+      }
+      state.selectedId = spot.id;
+      state.zoom = 1; state.panX = 0; state.panY = 0;
+      renderAll();
+      document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAll() {
+      renderControls(); renderMap(); renderDetail(); renderList(); renderTimeline(); renderChecklist();
+    }
+
+    // =========================================================
+    // 5. EVENTS
+    // =========================================================
+    document.getElementById('btn-map-gz').addEventListener('click', () => {
+      state.activeMap = 'gz';
+      if (state.activeDay === 'd3') state.activeDay = 'all';
+      state.zoom = 1; state.panX = 0; state.panY = 0; state.selectedId = 'home';
+      renderAll();
+    });
+    document.getElementById('btn-map-sd').addEventListener('click', () => {
+      state.activeMap = 'sd'; state.activeDay = 'd3';
+      state.zoom = 1; state.panX = 0; state.panY = 0; state.selectedId = 'sd-1';
+      renderAll();
+    });
+    document.getElementById('toggle-route').addEventListener('change', (e) => { state.showRoute = e.target.checked; renderMap(); });
+    document.getElementById('toggle-optional').addEventListener('change', (e) => { state.showOptional = e.target.checked; renderMap(); renderList(); });
+    document.getElementById('zoom-in').addEventListener('click', () => { state.zoom = Math.min(2.6, state.zoom * 1.25); applyViewBox(); });
+    document.getElementById('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.85, state.zoom / 1.25); applyViewBox(); });
+    document.getElementById('zoom-reset').addEventListener('click', () => { state.zoom = 1; state.panX = 0; state.panY = 0; applyViewBox(); });
+    document.getElementById('btn-jump-timeline').addEventListener('click', () => document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('btn-jump-prep').addEventListener('click', () => document.getElementById('prep-section').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('reset-check').addEventListener('click', () => {
+      doneSet.clear();
+      try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+      renderChecklist();
+      showToast('已重置打卡清单');
+    });
+
+    const wrapper = document.getElementById('map-wrapper');
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    wrapper.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.spot-pin')) return;
+      dragging = true; sx = e.clientX; sy = e.clientY; ox = state.panX; oy = state.panY;
+      wrapper.setPointerCapture(e.pointerId);
+    });
+    wrapper.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = wrapper.getBoundingClientRect();
+      const scale = (920 / state.zoom) / rect.width;
+      state.panX = ox + (e.clientX - sx) * scale;
+      state.panY = oy + (e.clientY - sy) * scale;
+      applyViewBox();
+    });
+    wrapper.addEventListener('pointerup', () => { dragging = false; });
+    wrapper.addEventListener('pointercancel', () => { dragging = false; });
+    wrapper.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.85, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+      applyViewBox();
+    }, { passive: false });
+
+    renderAll();
+  </script>
+</body>
+</html>
