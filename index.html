@@ -46,6 +46,9 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
@@ -55,25 +58,37 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1260px;
       margin: 0 auto;
-      padding: 16px 14px 40px;
+      padding: 12px 12px 36px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      overflow-x: clip;
     }
     @media (min-width: 640px) {
-      .container { padding: 20px 22px 48px; }
+      .container { padding: 20px 22px 48px; gap: 18px; }
+    }
+
+    section, aside, header {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       box-shadow: var(--shadow);
     }
-    .p-4 { padding: 16px; }
+    .p-4 { padding: 14px; }
     .p-3 { padding: 12px; }
+    @media (min-width: 640px) { .p-4 { padding: 16px; } }
 
     /* Typography */
     h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
@@ -91,9 +106,9 @@
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Flex / Grid helpers */
-    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .col { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
 
     /* Badges & Buttons */
     .badge {
@@ -106,7 +121,9 @@
       background: var(--secondary);
       color: var(--fg);
       border: 1px solid var(--border);
-      white-space: nowrap;
+      max-width: 100%;
+      white-space: normal;
+      word-break: break-word;
     }
     .badge-primary {
       background: var(--primary);
@@ -175,6 +192,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
@@ -184,33 +203,38 @@
     /* Main Map + Sidebar Grid */
     .map-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
+      width: 100%;
+      max-width: 100%;
     }
+    .map-grid > * { min-width: 0; max-width: 100%; }
     @media (min-width: 1024px) {
-      .map-grid { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); }
+      .map-grid { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 16px; }
     }
 
     .map-toolbar {
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .map-viewport {
       position: relative;
       width: 100%;
-      height: 440px;
+      max-width: 100%;
+      height: 360px;
       overflow: hidden;
       background: var(--bg);
       user-select: none;
       touch-action: none;
     }
-    @media (min-width: 640px) { .map-viewport { height: 540px; } }
+    @media (min-width: 640px) { .map-viewport { height: 520px; } }
     #trip-map {
       width: 100%;
       height: 100%;
@@ -220,18 +244,11 @@
     #trip-map:active { cursor: grabbing; }
 
     .map-legend {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      max-width: calc(100% - 20px);
+      width: 100%;
       background: var(--card);
-      opacity: 0.94;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
       font-size: 12px;
-      pointer-events: none;
-      box-shadow: var(--shadow);
     }
     .legend-dot {
       display: inline-block;
@@ -259,24 +276,31 @@
       background: var(--secondary);
       border: 1px solid var(--border);
       font-size: 12px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .spot-list {
+      width: 100%;
+      max-width: 100%;
       max-height: 340px;
       overflow-y: auto;
+      overflow-x: hidden;
     }
     .spot-item {
       width: 100%;
+      max-width: 100%;
       text-align: left;
       background: transparent;
       border: none;
       border-top: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
       cursor: pointer;
       color: var(--fg);
       transition: background 0.12s;
+      overflow: hidden;
     }
     .spot-item:first-child { border-top: none; }
     .spot-item:hover { background: var(--secondary); }
@@ -331,20 +355,31 @@
     /* Bottom Checklist + Memo Grid */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
+      width: 100%;
     }
+    .bottom-grid > * { min-width: 0; max-width: 100%; }
     @media (min-width: 1024px) {
-      .bottom-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+      .bottom-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
     }
     .check-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
     }
     @media (min-width: 640px) {
       .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    #wx-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      border: 1px solid var(--primary);
+      font-size: 12px;
+      color: var(--fg);
     }
     .check-item {
       padding: 10px 11px;
@@ -396,6 +431,11 @@
 </head>
 <body>
   <div class="container">
+
+    <!-- WeChat Banner (auto-shown only inside WeChat) -->
+    <div id="wx-banner">
+      💡 <strong>检测到在微信内打开</strong>：微信会拦截网页直接唤起大众点评 App。点右上角 <strong>「··· → 在默认浏览器打开」</strong> 即可一键直跳大众点评 & 高德 App！
+    </div>
 
     <!-- 1. Hero Header -->
     <header class="card p-4">
@@ -482,17 +522,17 @@
 
           <div id="map-wrapper" class="map-viewport">
             <svg id="trip-map" viewBox="0 0 920 620" preserveAspectRatio="xMidYMid meet"></svg>
-            <div class="map-legend">
-              <div class="row" style="gap:10px; margin-bottom:3px;">
-                <span><span class="legend-dot" style="border-radius:3px; background:var(--primary)"></span>民宿据点</span>
-                <span><span class="legend-dot" style="background:var(--chart-1)"></span>Day 1 西关</span>
-                <span><span class="legend-dot" style="background:var(--chart-2)"></span>Day 2 陈家祠+动漫+脆肉鲩</span>
-                <span><span class="legend-dot" style="background:var(--chart-3)"></span>Day 3 顺德</span>
-                <span><span class="legend-dot" style="background:var(--chart-4)"></span>早茶/自由</span>
-                <span><span class="legend-dot" style="border:2px solid var(--chart-5); background:transparent"></span>可选分流</span>
-              </div>
-              <div class="muted">滚轮/+− 缩放，拖拽平移；点击标点可一键跳大众点评看店与高德导航</div>
+          </div>
+          <div class="map-legend">
+            <div class="row" style="gap:10px; margin-bottom:3px;">
+              <span><span class="legend-dot" style="border-radius:3px; background:var(--primary)"></span>民宿据点</span>
+              <span><span class="legend-dot" style="background:var(--chart-1)"></span>Day 1 西关</span>
+              <span><span class="legend-dot" style="background:var(--chart-2)"></span>Day 2 陈家祠+动漫+脆肉鲩</span>
+              <span><span class="legend-dot" style="background:var(--chart-3)"></span>Day 3 顺德</span>
+              <span><span class="legend-dot" style="background:var(--chart-4)"></span>早茶/自由</span>
+              <span><span class="legend-dot" style="border:2px solid var(--chart-5); background:transparent"></span>可选分流</span>
             </div>
+            <div class="muted">双指/滚轮/+− 缩放，拖拽平移；点标点可一键跳大众点评看店与高德导航</div>
           </div>
         </div>
 
@@ -1298,41 +1338,26 @@
       });
     }
 
-    function openDianping(spot) {
+    // Show WeChat hint banner when opened inside WeChat
+    if (/MicroMessenger/i.test(navigator.userAgent || '')) {
+      const wb = document.getElementById('wx-banner');
+      if (wb) wb.style.display = 'block';
+    }
+
+    function getDianpingAction(spot) {
       const kw = spot.dpKey || spot.short.replace(/[★选·()]/g, '');
       const enc = encodeURIComponent(kw);
       const dpCityId = spot.map === 'sd' ? '34' : '4';
       const ua = navigator.userAgent || '';
       const isWeChat = /MicroMessenger/i.test(ua);
       const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-      const h5Url = `https://m.dianping.com/shoplist/${dpCityId}/search?from=m_search&keyword=${enc}`;
-      const pcUrl = `https://www.dianping.com/search/keyword/${dpCityId}/0_${enc}`;
-
-      if (!isMobile) {
-        window.open(pcUrl, '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      if (isWeChat) {
-        copyText(kw);
-        showToast('微信拦截直唤 App：已复制店名并打开点评网页（右上角用浏览器打开可直唤 App）');
-        setTimeout(() => { window.location.href = h5Url; }, 350);
-        return;
-      }
-
-      // Mobile native browser (Safari / Chrome): attempt direct App Scheme launch with H5 fallback
-      const schemeUrl = `dianping://searchshoplist?keyword=${enc}`;
-      const start = Date.now();
-      let leftPage = false;
-      const onVis = () => { if (document.hidden) leftPage = true; };
-      document.addEventListener('visibilitychange', onVis, { once: true });
-      window.location.href = schemeUrl;
-      setTimeout(() => {
-        document.removeEventListener('visibilitychange', onVis);
-        if (!leftPage && Date.now() - start < 2200) {
-          window.location.href = h5Url;
-        }
-      }, 1400);
+      return {
+        kw,
+        isWeChat,
+        isMobile,
+        schemeUrl: `dianping://searchshoplist?keyword=${enc}`,
+        pcUrl: `https://www.dianping.com/search/keyword/${dpCityId}/0_${enc}`,
+      };
     }
 
     function renderDetail() {
@@ -1341,15 +1366,27 @@
       const color = DAY_COLORS[spot.day];
       const cityCode = spot.map === 'sd' ? '440600' : '440100';
       const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(spot.searchKey || spot.name)}&center=${spot.lon},${spot.lat}&city=${cityCode}&view=map&src=gztrip2027&callnative=1`;
+      const dp = getDianpingAction(spot);
+
+      // On mobile native browsers (Safari/Chrome), use a REAL <a href="dianping://..."> anchor
+      // without a competing JS fallback redirect so OS App-launch dialog works cleanly!
+      let dpButtonHtml = '';
+      if (dp.isMobile && !dp.isWeChat) {
+        dpButtonHtml = `<a id="open-dp-btn" href="${dp.schemeUrl}" class="btn btn-primary" style="flex:1 1 130px;">大众点评 App 看店 ↗</a>`;
+      } else if (dp.isWeChat) {
+        dpButtonHtml = `<button id="open-dp-btn" class="btn btn-primary" style="flex:1 1 130px;">复制店名去大众点评</button>`;
+      } else {
+        dpButtonHtml = `<a id="open-dp-btn" href="${dp.pcUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1 1 130px;">大众点评网页版 ↗</a>`;
+      }
 
       el.innerHTML = `
-        <div>
+        <div style="min-width:0;">
           <div class="row" style="margin-bottom:6px;">
             <span class="badge" style="background:${color}; color:var(--primary-fg); border-color:${color};">${spot.timeSlot}</span>
             <span class="badge">${spot.category}</span>
             <span class="text-xs mono muted">${spot.price}</span>
           </div>
-          <h3>${spot.name}</h3>
+          <h3 style="word-break:break-word;">${spot.name}</h3>
         </div>
 
         <div class="detail-box">
@@ -1360,7 +1397,7 @@
           <strong style="display:block; margin-bottom:3px;">8 人实操 & 避排队贴士</strong>
           <div class="muted">${spot.tips}</div>
         </div>
-        <div class="text-xs muted col" style="gap:4px;">
+        <div class="text-xs muted col" style="gap:4px; word-break:break-word;">
           <div><strong style="color:var(--fg)">地址：</strong>${spot.address}</div>
           <div><strong style="color:var(--fg)">交通：</strong>${spot.transit}</div>
         </div>
@@ -1368,15 +1405,25 @@
           ${spot.tags.map(t => `<span class="badge"># ${t}</span>`).join('')}
         </div>
         <div class="row" style="padding-top:10px; border-top:1px solid var(--border);">
-          <button id="open-dp-btn" class="btn btn-primary" style="flex:1.2;">大众点评看店 ↗</button>
-          <a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="flex:0.9;">高德导航 ↗</a>
+          ${dpButtonHtml}
+          <a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1 1 95px;">高德导航 ↗</a>
           <button id="copy-name-btn" class="btn">复制店名</button>
         </div>
+        ${dp.isWeChat ? '<div class="text-xs muted">微信内禁止网页直接唤起大众点评，点右上角「在默认浏览器打开」即可一键拉起 App。</div>' : ''}
       `;
 
-      document.getElementById('open-dp-btn').addEventListener('click', () => openDianping(spot));
+      document.getElementById('open-dp-btn').addEventListener('click', () => {
+        copyText(dp.kw);
+        if (dp.isWeChat) {
+          showToast(`已复制「${dp.kw}」，请切去大众点评粘贴，或用默认浏览器打开本页一键直跳`);
+        } else if (dp.isMobile) {
+          showToast(`正在拉起大众点评搜索「${dp.kw}」（已同步复制店名）`);
+        } else {
+          showToast(`已打开大众点评网页并复制「${dp.kw}」（电脑端若遇验证建议用手机浏览器打开）`);
+        }
+      });
       document.getElementById('copy-name-btn').addEventListener('click', () => {
-        copyText(spot.dpKey || spot.name.replace(/^(民宿据点：|【可选分流】|【可选加餐】)/, ''));
+        copyText(dp.kw);
       });
     }
 
