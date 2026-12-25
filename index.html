@@ -310,8 +310,21 @@
       max-width: 100%;
     }
     .map-grid > * { min-width: 0; max-width: 100%; }
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
     @media (min-width: 1024px) {
-      .map-grid { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 16px; }
+      .map-grid {
+        grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+        gap: 16px;
+        align-items: stretch;
+      }
+      .map-card { height: 100%; }
+      .map-sidebar { height: 100%; display: flex; flex-direction: column; }
+      .map-sidebar .spot-list-card { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 220px; }
+      .map-sidebar .spot-list { flex: 1 1 auto; max-height: 310px; }
     }
 
     .map-toolbar {
@@ -342,7 +355,8 @@
       background: var(--bg);
       z-index: 1;
     }
-    @media (min-width: 640px) { .map-viewport { height: 530px; } }
+    @media (min-width: 640px) { .map-viewport { height: 480px; } }
+    @media (min-width: 1024px) { .map-viewport { height: auto; min-height: 520px; flex: 1 1 auto; } }
     #leaflet-map {
       width: 100%;
       height: 100%;
@@ -560,7 +574,12 @@
     }
     .bottom-grid > * { min-width: 0; max-width: 100%; }
     @media (min-width: 1024px) {
-      .bottom-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+      .bottom-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: stretch;
+      }
+      .bottom-grid > .card { height: 100%; }
     }
     .check-grid {
       display: grid;
@@ -711,7 +730,7 @@
 
       <div class="map-grid">
         <!-- Real Leaflet Map -->
-        <div class="card" style="overflow:hidden;">
+        <div class="card map-card">
           <div class="map-toolbar">
             <div class="seg-group">
               <button id="btn-map-gz" class="seg-btn active">广州老城</button>
@@ -741,9 +760,9 @@
         </div>
 
         <!-- Detail + Spot List -->
-        <aside class="col">
+        <aside class="col map-sidebar">
           <div id="detail-card" class="card p-4 col"></div>
-          <div class="card" style="overflow:hidden;">
+          <div class="card spot-list-card" style="overflow:hidden;">
             <div class="between" style="padding:10px 14px; border-bottom:1px solid var(--border);">
               <span class="text-xs" style="font-weight:700;">当前地图标点列表</span>
               <span id="list-count" class="text-xs mono muted">0 处</span>
@@ -1300,7 +1319,7 @@
 
     // Per-spot smart label direction to prevent overlapping neighbors
     const LABEL_POS = {
-      'home': 'left',
+      'home': 'bottom',
       'd1-1': 'top',
       'd1-2': 'left',
       'd1-3': 'left',
@@ -1606,6 +1625,8 @@
       document.getElementById('copy-name-btn').addEventListener('click', () => {
         copyText(dp.kw);
       });
+      // Keep Leaflet map height synced when right detail card height changes on desktop
+      requestAnimationFrame(() => map.invalidateSize({ pan: false }));
     }
 
     function renderList() {
