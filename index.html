@@ -926,16 +926,17 @@
       opt: 'var(--chart-5)',
     };
 
+    // 高德 GCJ-02。主点用于行程连线，同行程的其他地点及备选只在详情中提供独立标点。
     const SPOTS = [
       {
         id: 'home', map: 'gz', day: 'home', order: '家', optional: false,
         name: '民宿据点：哇塞小屋江景公寓（沙面永庆坊店）',
-        searchKey: '广州珠光御景壹号',
+        pinName: '哇塞小屋江景公寓 · 沙面永庆坊店',
         dpKey: '哇塞小屋江景公寓 沙面永庆坊',
         short: '哇塞小屋(据点)',
         category: '住宿据点',
         timeSlot: '1.1 12:00 寄存行李 · 1.4 退房',
-        lon: 113.234572, lat: 23.110645,
+        lon: 113.232427, lat: 23.112382,
         area: '荔湾 · 黄沙大道/珠光御景壹号',
         address: '荔湾区黄沙大道/誉江路（近 6/11 号线如意坊站 B 口步行约 3 分钟，黄沙站步行约 8 分钟）',
         transit: '1.1 白云 T3 拼 2 辆网约车直达约 45–55 分钟（人均 ~¥35）；出门 5–12 分钟全步行圈覆盖永庆坊/沙面/宝华路/大同路',
@@ -947,12 +948,12 @@
       {
         id: 'd1-1', map: 'gz', day: 'd1', order: '1', optional: false,
         name: '吴财记面家（大同路深巷总店）',
-        searchKey: '吴财记面家 大同路 广州',
+        pinName: '吴财记面家 · 大同路店',
         dpKey: '吴财记面家',
         short: '吴财记云吞面',
         category: '肠粉粥面',
         timeSlot: 'Day 1 · 12:30 落地第一顿',
-        lon: 113.241756, lat: 23.112577,
+        lon: 113.241760, lat: 23.110870,
         area: '荔湾 · 黄沙/大同路',
         address: '荔湾区大同路 84 号和隆里 20 号（百年西关大屋深巷内）',
         transit: '从哇塞小屋步行约 8 分钟即达（完全不用坐车！）',
@@ -964,12 +965,15 @@
       {
         id: 'd1-2', map: 'gz', day: 'd1', order: '2', optional: false,
         name: '宝华路小吃双绝：陈添记鱼皮 + 顺记冰室',
-        searchKey: '陈添记 宝华路 广州',
+        pinName: '陈添记 · 十五甫三巷店',
         dpKey: '陈添记',
         short: '陈添记+顺记冰室',
         category: '糖水小吃',
         timeSlot: 'Day 1 · 13:30 顺路扫街',
-        lon: 113.242213, lat: 23.119662,
+        lon: 113.241625, lat: 23.114912,
+        extraPins: [
+          { pinName: '顺记冰室 · 宝华路店', lon: 113.241726, lat: 23.115332 },
+        ],
         area: '荔湾 · 宝华路',
         address: '陈添记：宝华路十五甫三巷 2 号 / 顺记冰室：宝华路 85 号（两家相距 2 分钟）',
         transit: '从吴财记步行约 7 分钟顺路北上至宝华路',
@@ -981,12 +985,17 @@
       {
         id: 'd1-3', map: 'gz', day: 'd1', order: '3', optional: false,
         name: '永庆坊 / 荔湾湖公园 / 沙面岛（慢逛消食）',
-        searchKey: '永庆坊 广州',
+        pinName: '永庆坊',
         dpKey: '永庆坊',
         short: '永庆坊·沙面慢逛',
         category: '顺路景点',
         timeSlot: 'Day 1 · 14:30 – 16:20 自由散步',
-        lon: 113.238228, lat: 23.114823,
+        lon: 113.237412, lat: 23.114820,
+        extraPins: [
+          { pinName: '粤剧艺术博物馆', lon: 113.238347, lat: 23.115441 },
+          { pinName: '荔湾湖公园', lon: 113.232675, lat: 23.121144 },
+          { pinName: '沙面岛', lon: 113.244699, lat: 23.106809 },
+        ],
         area: '荔湾 · 恩宁路/沙面',
         address: '恩宁路永庆坊（月亮桥/粤剧艺术博物馆）或 沙面岛欧式老建筑群',
         transit: '就在宝华路西侧与民宿之间，步行 5–10 分钟，累了随时回民宿躺 20 分钟',
@@ -998,12 +1007,12 @@
       {
         id: 'd1-4', map: 'gz', day: 'd1', order: '4', optional: false,
         name: '永兴烧腊（文化公园街坊斩料神店）',
-        searchKey: '永兴烧腊 梯云东路 广州',
+        pinName: '永兴烧腊',
         dpKey: '永兴烧腊 梯云东路',
         short: '永兴烧腊斩料',
         category: '烧腊斩料',
         timeSlot: 'Day 1 · 16:25 卡点斩烧鹅',
-        lon: 113.243807, lat: 23.110226,
+        lon: 113.245529, lat: 23.110289,
         area: '荔湾 · 梯云东路',
         address: '荔湾区梯云东路 21 号-4 号铺（6/8 号线文化公园站 E 口步行 3 分钟）',
         transit: '从沙面/黄沙步行约 10 分钟，或 6 号线 2 站到文化公园 E 口',
@@ -1015,12 +1024,15 @@
       {
         id: 'd1-5', map: 'gz', day: 'd1', order: '5', optional: false,
         name: '向群饭店（龙津东路总店）+ 超记煲仔饭',
-        searchKey: '向群饭店 龙津东路 广州',
+        pinName: '粤·向群饭店 · 龙津东路总店',
         dpKey: '向群饭店 龙津东路',
         short: '向群粤菜+超记',
         category: '粤菜煲仔饭',
         timeSlot: 'Day 1 · 17:30 错峰正餐',
-        lon: 113.250291, lat: 23.122054,
+        lon: 113.251534, lat: 23.121807,
+        extraPins: [
+          { pinName: '超记煲仔饭 · 陈家祠店', lon: 113.249183, lat: 23.122492 },
+        ],
         area: '荔湾 · 龙津东路',
         address: '向群饭店：龙津东路 853 号 / 超记煲仔饭：龙津东路（步行 3 分钟）',
         transit: '从文化公园/民宿打车约 8–10 分钟（2 辆车），或 1 号线西门口站步行 6 分钟',
@@ -1032,12 +1044,15 @@
       {
         id: 'd1-6', map: 'gz', day: 'd1', order: '6', optional: false,
         name: '同福东路糖水炖汤：芬芳甜品 & 安乐炖品',
-        searchKey: '芬芳甜品 同福东路 广州',
+        pinName: '芬芳甜品 · 同福路店',
         dpKey: '芬芳甜品 同福东路',
         short: '芬芳糖水+安乐炖汤',
         category: '糖水炖品',
         timeSlot: 'Day 1 · 20:00 糖水/夜宵',
-        lon: 113.267203, lat: 23.106687,
+        lon: 113.268176, lat: 23.106572,
+        extraPins: [
+          { pinName: '安乐炖品 · 市二宫', lon: 113.266931, lat: 23.106648 },
+        ],
         area: '海珠 · 同福东路（市二宫）',
         address: '芬芳甜品：同福东路 619 号 / 安乐炖品：同福东路 582 号（营业至 22:30–23:00）',
         transit: '从龙津东路打车过人民桥约 12 分钟；吃完打车 12 分钟回如意坊民宿',
@@ -1049,12 +1064,12 @@
       {
         id: 'd2-1', map: 'gz', day: 'd2', order: '1', optional: false,
         name: '陈家祠（广东民间工艺博物馆）',
-        searchKey: '陈家祠 广州',
+        pinName: '陈家祠 · 广东民间工艺博物馆',
         dpKey: '陈家祠',
         short: '陈家祠',
         category: '顺路景点',
         timeSlot: 'Day 2 · 10:00 民宿出发',
-        lon: 113.245458, lat: 23.127149,
+        lon: 113.245163, lat: 23.126741,
         area: '荔湾 · 中山七路',
         address: '荔湾区中山七路恩龙里 34 号（1/8 号线陈家祠站 D 口）',
         transit: '从哇塞小屋打车约 8 分钟，或 1 号线黄沙站坐 2 站直达陈家祠站',
@@ -1066,12 +1081,16 @@
       {
         id: 'd2-2', map: 'gz', day: 'd2', order: '2', optional: false,
         name: '西华路老广美食带：芳记肠粉 + 沙湾甜品 + 伍湛记',
-        searchKey: '芳记小食店 西华路 广州',
+        pinName: '芳记小食店 · 西华路店',
         dpKey: '芳记小食店 西华路',
         short: '西华路+伍湛记',
         category: '肠粉糖水',
         timeSlot: 'Day 2 · 11:30 – 13:30 午餐扫街',
-        lon: 113.246469, lat: 23.132469,
+        lon: 113.248827, lat: 23.131124,
+        extraPins: [
+          { pinName: '沙湾甜品食馆 · 西华店', lon: 113.252650, lat: 23.130342 },
+          { pinName: '伍湛记 · 龙津中路店', lon: 113.242131, lat: 23.124171 },
+        ],
         area: '荔湾 · 西华路 & 龙津中路',
         address: '芳记：西华路 280 号 / 沙湾甜品：第一津街 33 号 / 伍湛记：龙津中路 334 号',
         transit: '从陈家祠北门步行 5–7 分钟直达西华路，全部连成一线',
@@ -1083,12 +1102,12 @@
       {
         id: 'd2-3', map: 'gz', day: 'd2', order: '3', optional: false,
         name: '动漫星城（公园前地铁站地下二次元大本营）',
-        searchKey: '动漫星城 公园前 广州',
+        pinName: '动漫星城 · animate 广州',
         dpKey: '动漫星城',
         short: '动漫星城',
         category: '二次元购物',
         timeSlot: 'Day 2 · 14:00 – 17:15 逛谷/自由分流',
-        lon: 113.264338, lat: 23.126014,
+        lon: 113.264337, lat: 23.126011,
         area: '越秀 · 公园前（人民公园地下）',
         address: '越秀区吉祥路 1 号（1/2 号线公园前站 F/H/K 口无缝直通，10:00–22:00）',
         transit: '从陈家祠/西门口坐 1 号线仅 2 站（5 分钟）直达公园前！且距今晚脆肉鲩老店步行仅 5 分钟！',
@@ -1100,12 +1119,12 @@
       {
         id: 'd2-opt-kuro', map: 'gz', day: 'opt', order: '选', optional: true,
         name: '【可选分流】库洛咖啡店 KURO CAFE（鸣潮/战双总部店）',
-        searchKey: '天河智慧城时代E-PARK二期 库洛咖啡',
+        pinName: '库洛咖啡 · KURO CAFE',
         dpKey: '库洛咖啡',
         short: '选·库洛咖啡(远)',
         category: '二次元打卡',
         timeSlot: 'Day 2 · 14:00 – 17:00 小分队支线',
-        lon: 113.406415, lat: 23.178296,
+        lon: 113.401843, lat: 23.166619,
         area: '天河区 · 天河智慧城（距老城约 15km）',
         address: '天河区高唐路天河智慧城时代 E-PARK 二期 10 栋一层（库洛游戏新总部）',
         transit: '21 号线「天河智慧城站 C 口」步行即达。从公园前出发：地铁约 45–50 分钟 / 打车约 35–40 分钟（往返约 1.5–2 小时）',
@@ -1117,12 +1136,15 @@
       {
         id: 'd2-4', map: 'gz', day: 'd2', order: '4', optional: false,
         name: '顺得来私厨 · 正宗中山脆肉鲩（一鱼六吃！）',
-        searchKey: '顺得来私厨 广大一巷 广州',
+        pinName: '顺得来 · 中山五路店',
         dpKey: '顺得来私厨',
         short: '顺得来脆肉鲩★',
         category: '正宗脆肉鲩',
         timeSlot: 'Day 2 · 17:30 全员汇合重头戏',
-        lon: 113.266914, lat: 23.125845,
+        lon: 113.266620, lat: 23.126331,
+        extraPins: [
+          { pinName: '鱼之鱼醉 · 中山脆肉鲩', lon: 113.240960, lat: 23.086799, backup: true },
+        ],
         area: '越秀 · 公园前/广大一巷',
         address: '越秀区中山五路广大一巷 31 号（五月花商业广场后面，公园前站 E 口步行约 400m）',
         transit: '从动漫星城出站步行仅 5 分钟！吃饱直接坐 1 号线 4 站回黄沙/如意坊民宿，Locality 天花板！',
@@ -1134,12 +1156,15 @@
       {
         id: 'd2-5', map: 'gz', day: 'd2', order: '5', optional: false,
         name: '文明路糖水收尾：百花甜品 / 玫瑰甜品',
-        searchKey: '百花甜品 文明路 广州',
+        pinName: '百花传统甜品店 · 原址店',
         dpKey: '百花甜品 文明路',
         short: '文明路糖水',
         category: '糖水炖品',
         timeSlot: 'Day 2 · 19:45 饭后糖水',
-        lon: 113.277790, lat: 23.122623,
+        lon: 113.275498, lat: 23.122537,
+        extraPins: [
+          { pinName: '玫瑰甜品 · 文明路店', lon: 113.275842, lat: 23.122537 },
+        ],
         area: '越秀 · 文明路',
         address: '越秀区文明路 210 号（百花）/ 文明路 218 号（玫瑰）',
         transit: '从顺得来步行约 8–10 分钟即达文明路，吃完从北京路站坐 6 号线 4 站直回如意坊民宿！',
@@ -1151,12 +1176,16 @@
       {
         id: 'd4-1', map: 'gz', day: 'd4', order: '茶', optional: false,
         name: '西关老字号早茶（Day 2 或 Day 4 早起组任选）',
-        searchKey: '广州酒家 文昌南路总店',
+        pinName: '广州酒家 · 文昌总店',
         dpKey: '广州酒家 文昌总店',
         short: '广州酒家/莲香楼早茶',
         category: '早茶手信',
         timeSlot: 'Day 2 或 Day 4 · 08:00–08:30（免排队）',
-        lon: 113.245928, lat: 23.113813,
+        lon: 113.245845, lat: 23.113860,
+        extraPins: [
+          { pinName: '莲香楼 · 第十甫路店', lon: 113.243221, lat: 23.113404 },
+          { pinName: '稻香酒家 · 恒宝店', lon: 113.241633, lat: 23.118057 },
+        ],
         area: '荔湾 · 文昌南路 / 第十甫路',
         address: '广州酒家（文昌南路 2 号总店）或 莲香楼（第十甫路 67 号楼上茶市）',
         transit: '从哇塞小屋步行约 10–12 分钟，或打车起步价 4 分钟',
@@ -1168,12 +1197,12 @@
       {
         id: 'sd-1', map: 'sd', day: 'd3', order: '1', optional: false,
         name: '容边排骨饭（容桂天河路总店）',
-        searchKey: '容边排骨饭 容桂天河路 顺德',
+        pinName: '容边排骨饭',
         dpKey: '容边排骨饭',
         short: '容边排骨饭',
         category: '顺德早午餐',
         timeSlot: 'Day 3 · 09:30 顺德第一顿',
-        lon: 113.309780, lat: 22.757534,
+        lon: 113.305701, lat: 22.746447,
         area: '顺德 · 容桂老街',
         address: '顺德区容桂街道天河路 7 号',
         transit: '08:30 从如意坊民宿拼 2 辆网约车走广珠西线直达（约 50 分钟，人均 ~¥30！比坐城际快 45 分钟）',
@@ -1185,14 +1214,18 @@
       {
         id: 'sd-2', map: 'sd', day: 'd3', order: '2', optional: false,
         name: '正嘢家 / 凤品居 · 顺德桑拿鸡（容桂街坊店）',
-        searchKey: '正嘢家 桑拿鸡 容桂合新路 顺德',
+        searchKey: '正嘢家 容桂 顺德',
         dpKey: '正嘢家 桑拿鸡',
-        short: '容桂桑拿鸡',
+        short: '容桂桑拿鸡（定位待核）',
         category: '顺德正餐',
         timeSlot: 'Day 3 · 11:30 错峰午餐',
-        lon: 113.296413, lat: 22.756118,
+        lon: null, lat: null,
+        extraPins: [
+          { pinName: '美未居 · 容桂店', lon: 113.301878, lat: 22.766400, backup: true },
+          { pinName: '百益桑拿鸡 · 大良店', lon: 113.246659, lat: 22.840388, backup: true },
+        ],
         area: '顺德 · 容桂合新路/文昌路',
-        address: '正嘢家：容桂合新路 6 号 / 凤品居：容桂文昌路与合新路交叉口',
+        address: '（两店定位待核）正嘢家：容桂合新路 6 号 / 凤品居：容桂文昌路与合新路交叉口',
         transit: '从容边排骨饭打车约 6 分钟',
         mustEat: '现切农家走地鸡项（蒸汽桑拿 3 分钟皮爽肉嫩）、无骨脆鱼片、丝瓜虫草花、锅底吸收鸡汁的鲜甜靓粥',
         tips: '提前半天电话确认 8 人大桌，11:30 刚过早饭点就开吃，完全避开 12:30 排队潮！',
@@ -1202,12 +1235,12 @@
       {
         id: 'sd-3', map: 'sd', day: 'd3', order: '3', optional: false,
         name: '容桂渔人码头（德胜河畔消食散步）',
-        searchKey: '容桂渔人码头 顺德',
+        pinName: '容桂渔人码头',
         dpKey: '容桂渔人码头',
         short: '容桂渔人码头',
         category: '顺路消食',
         timeSlot: 'Day 3 · 13:15 – 14:30 吹风逛街',
-        lon: 113.270144, lat: 22.779171,
+        lon: 113.270112, lat: 22.779269,
         area: '顺德 · 容桂德胜河南岸',
         address: '顺德区容桂街道滨河路渔人码头',
         transit: '从桑拿鸡打车约 8 分钟',
@@ -1219,12 +1252,12 @@
       {
         id: 'sd-4', map: 'sd', day: 'd3', order: '4', optional: false,
         name: '金榜欢记牛乳（大良金榜上街双皮奶）',
-        searchKey: '金榜欢记牛乳 顺德大良',
+        pinName: '金榜欢记牛奶牛乳',
         dpKey: '欢记牛乳 金榜',
         short: '金榜欢记双皮奶',
         category: '顺德糖水',
         timeSlot: 'Day 3 · 15:00 水牛奶下午茶',
-        lon: 113.247900, lat: 22.837448,
+        lon: 113.247712, lat: 22.837539,
         area: '顺德 · 大良金榜老街',
         address: '顺德区大良街道金榜上街 19 号（近清晖园/大良钟楼站）',
         transit: '从容桂渔人码头打车过德胜大桥约 15 分钟',
@@ -1236,12 +1269,12 @@
       {
         id: 'sd-opt-fish', map: 'sd', day: 'opt', order: '选', optional: true,
         name: '【可选加餐】肥光鱼生（大良深巷老字号）',
-        searchKey: '肥光鱼生 连源二路 顺德',
+        pinName: '肥光鱼生',
         dpKey: '肥光鱼生',
         short: '选·肥光鱼生',
         category: '顺德鱼生',
         timeSlot: 'Day 3 · 16:30 若爱吃鱼生顺路切一盘',
-        lon: 113.255133, lat: 22.835585,
+        lon: 113.252038, lat: 22.853039,
         area: '顺德 · 大良连源二路居民区',
         address: '顺德区大良街道连源二路五街 3 号（深巷无大招牌）',
         transit: '从金榜上街打车约 6 分钟',
@@ -1253,12 +1286,12 @@
       {
         id: 'sd-5', map: 'sd', day: 'd3', order: '5', optional: false,
         name: '丰尔粥食 · 正宗顺德毋米粥底火锅（重头戏！）',
-        searchKey: '丰尔粥食 云盛路 顺德',
+        pinName: '丰尔粥食 · 大良总店',
         dpKey: '丰尔粥食',
         short: '丰尔粥底火锅★',
         category: '粥底火锅',
         timeSlot: 'Day 3 · 17:30 顺德收官大餐',
-        lon: 113.269906, lat: 22.841072,
+        lon: 113.269825, lat: 22.840883,
         area: '顺德 · 大良云盛路（近欢乐海岸/顺德学院站）',
         address: '顺德区大良街道云盛路 13 号',
         transit: '从大良老城打车约 10 分钟；吃完直接拼 2 辆车 50 分钟回如意坊民宿（或打车 8 分钟到顺德学院站坐 12 分钟城际回广州南站）！',
@@ -1475,8 +1508,12 @@
       document.getElementById('map-subtitle').textContent = meta ? meta.desc : '';
     }
 
+    function hasPoint(spot) {
+      return Number.isFinite(spot.lon) && Number.isFinite(spot.lat);
+    }
+
     function fitVisibleBounds() {
-      const spots = getVisibleSpots();
+      const spots = getVisibleSpots().filter(hasPoint);
       // Exclude far-east Kuro Cafe from default GZ old-city fit so old-town streets stay crisp & zoomed in
       const coreSpots = spots.filter(s => s.id !== 'd2-opt-kuro');
       const target = coreSpots.length ? coreSpots : spots;
@@ -1503,7 +1540,7 @@
       mapEl.classList.toggle('hide-labels', !state.showLabels);
 
       const isGZ = state.activeMap === 'gz';
-      const spots = getVisibleSpots();
+      const spots = getVisibleSpots().filter(hasPoint);
 
       // Draw chronological route polylines on real map
       if (state.showRoute) {
@@ -1607,12 +1644,19 @@
       };
     }
 
+    function amapPinLink(pin, label) {
+      const url = `https://uri.amap.com/marker?position=${pin.lon},${pin.lat}&name=${encodeURIComponent(pin.pinName)}&coordinate=gaode&src=gztrip2027&callnative=1`;
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="btn">${label} ↗</a>`;
+    }
+
     function renderDetail() {
       const spot = SPOTS.find(s => s.id === state.selectedId) || getVisibleSpots()[0] || SPOTS[0];
       const el = document.getElementById('detail-card');
       const color = DAY_COLORS[spot.day];
       const cityCode = spot.map === 'sd' ? '440600' : '440100';
-      const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(spot.searchKey || spot.name)}&center=${spot.lon},${spot.lat}&city=${cityCode}&view=map&src=gztrip2027&callnative=1`;
+      const amapButton = hasPoint(spot)
+        ? amapPinLink(spot, spot.extraPins ? `高德 · ${spot.pinName.split(' · ')[0]}` : '高德标点')
+        : `<a href="https://uri.amap.com/search?keyword=${encodeURIComponent(spot.searchKey)}&city=${cityCode}&view=map&src=gztrip2027&callnative=1" target="_blank" rel="noopener noreferrer" class="btn">高德搜索（待核）↗</a>`;
       const dp = getDianpingAction(spot);
 
       // On mobile native browsers (Safari/Chrome), use a REAL <a href="dianping://..."> anchor
@@ -1653,9 +1697,14 @@
         </div>
         <div class="row" style="padding-top:10px; border-top:1px solid var(--border);">
           ${dpButtonHtml}
-          <a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1 1 95px;">高德导航 ↗</a>
+          ${amapButton}
           <button id="copy-name-btn" class="btn">复制店名</button>
         </div>
+        ${spot.extraPins ? `
+          <div class="row">
+            <span class="text-xs muted">其他高德标点</span>
+            ${spot.extraPins.map(pin => amapPinLink(pin, (pin.backup ? '备选 · ' : '') + pin.pinName)).join('')}
+          </div>` : ''}
         ${dp.isWeChat ? '<div class="text-xs muted">微信内禁止网页直接唤起大众点评，点右上角「在默认浏览器打开」即可一键拉起 App。</div>' : ''}
       `;
 
@@ -1678,7 +1727,7 @@
 
     function renderList() {
       const spots = getVisibleSpots();
-      document.getElementById('list-count').textContent = `${spots.length} 处`;
+      document.getElementById('list-count').textContent = `${spots.filter(hasPoint).length} 处`;
       const el = document.getElementById('spot-list');
       el.innerHTML = spots.map(s => {
         const color = DAY_COLORS[s.day];
@@ -1693,7 +1742,7 @@
                 <span class="text-xs truncate" style="font-weight:700;">${s.name}</span>
                 <span class="text-xs mono muted" style="flex-shrink:0;">${s.price}</span>
               </div>
-              <div class="text-xs muted truncate">${s.timeSlot} · ${s.area}</div>
+              <div class="text-xs muted truncate">${hasPoint(s) ? '' : '定位待核 · '}${s.timeSlot} · ${s.area}</div>
             </div>
           </button>`;
       }).join('');
@@ -1702,7 +1751,7 @@
           const spot = SPOTS.find(s => s.id === btn.dataset.id);
           state.selectedId = btn.dataset.id;
           renderMap(false); renderDetail(); renderList();
-          if (spot) {
+          if (spot && hasPoint(spot)) {
             map.flyTo([spot.lat, spot.lon], Math.max(map.getZoom(), 15), { duration: 0.6 });
             const m = markerMap.get(spot.id);
             if (m) m.openPopup();
@@ -1809,7 +1858,11 @@
         document.getElementById('toggle-optional').checked = true;
       }
       state.selectedId = spot.id;
-      renderAll(false);
+      renderAll(!hasPoint(spot));
+      if (!hasPoint(spot)) {
+        document.getElementById('detail-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => {
         map.invalidateSize();
