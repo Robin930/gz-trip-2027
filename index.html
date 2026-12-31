@@ -23,6 +23,7 @@
       --chart-3: #059669;
       --chart-4: #d97706;
       --chart-5: #9333ea;
+      --chart-mart: #0891b2;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     html.dark {
@@ -42,6 +43,7 @@
       --chart-3: #34d399;
       --chart-4: #fbbf24;
       --chart-5: #c084fc;
+      --chart-mart: #06b6d4;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
     }
 
@@ -395,6 +397,7 @@
       transition: transform 0.15s ease;
     }
     .custom-pin.home-pin { border-radius: 8px; width: 28px; height: 28px; }
+    .custom-pin.mart-pin { border-radius: 7px; width: 26px; height: 26px; }
     .custom-pin.opt-pin { background: #ffffff !important; border-style: dashed; }
     .custom-pin.selected {
       transform: scale(1.22);
@@ -834,6 +837,10 @@
             可选分流
           </label>
           <label class="row" style="gap:5px; cursor:pointer;">
+            <input id="toggle-marts" type="checkbox" checked />
+            生鲜超市
+          </label>
+          <label class="row" style="gap:5px; cursor:pointer;">
             <input id="toggle-labels" type="checkbox" checked />
             地图店名
           </label>
@@ -861,6 +868,7 @@
           <div class="map-legend">
             <div class="row" style="gap:10px; margin-bottom:3px;">
               <span><span class="legend-dot" style="border-radius:3px; background:var(--primary)"></span>民宿据点</span>
+              <span><span class="legend-dot" style="border-radius:3px; background:var(--chart-mart)"></span>生鲜大超市</span>
               <span><span class="legend-dot" style="background:var(--chart-1)"></span>D1 西关扫街</span>
               <span><span class="legend-dot" style="background:var(--chart-3)"></span>D2 顺德大良(铁路)</span>
               <span><span class="legend-dot" style="background:var(--chart-2)"></span>D3 陈家祠+脆肉鲩</span>
@@ -1020,6 +1028,7 @@
 
     const DAY_COLORS = {
       home: 'var(--primary)',
+      mart: 'var(--chart-mart)',
       d1: 'var(--chart-1)',
       d2: 'var(--chart-3)',
       d3: 'var(--chart-2)',
@@ -1442,6 +1451,59 @@
         price: '免费（全天开放）',
         tags: ['900年原生态水乡', '1.4周一不闭馆首选', '距民宿仅1站地铁']
       },
+
+      // ================= 民宿周边大型生鲜超市配套 =================
+      {
+        id: 'mart-yonghui', map: 'gz', day: 'mart', order: '超', optional: false,
+        name: '永辉超市 · 胖东来调改店（荔湾领展广场 B1 · 距民宿最近！）',
+        pinName: '永辉超市 · 荔湾领展广场店',
+        dpKey: '永辉超市 荔湾领展广场',
+        short: '胖永辉超市(黄沙)',
+        category: '生鲜大超市',
+        timeSlot: '民宿步行 8–10 分钟 · 08:30–22:30',
+        lon: 113.239850, lat: 23.110350,
+        area: '荔湾 · 黄沙大道 8 号（黄沙地铁站上盖）',
+        address: '荔湾区黄沙大道 8 号广州荔湾领展广场（原西城都荟）B1 层',
+        transit: '从哇塞小屋步行仅 8–10 分钟（或如意坊站坐 6 号线 1 站至黄沙站直通商场 B1 层）',
+        mustEat: '已完成「学习胖东来模式」全面调改升级（本地超火的“胖永辉”）！现切果切拼盘、网红烘焙甜点、熟食卤味、精酿啤酒饮料、生鲜水产与生活日用品极全，散步就能采购回江景大客厅！',
+        tips: '离民宿最近的大型实体生鲜商超；Day 1 下午逛完沙面或晚上回民宿顺路就能买齐水果零食。',
+        price: '生鲜商超',
+        tags: ['距民宿步行8分钟', '胖东来调改升级店', '果切烘焙酒水极全']
+      },
+      {
+        id: 'mart-hema', map: 'gz', day: 'mart', order: '盒', optional: false,
+        name: '盒马鲜生（西门口广场店 B1 · 近向群晚饭 & 30分钟送达民宿）',
+        pinName: '盒马鲜生 · 西门口广场店',
+        dpKey: '盒马鲜生 西门口广场',
+        short: '盒马鲜生(西门口)',
+        category: '盒马鲜生',
+        timeSlot: '距向群晚饭步行 5 分钟 · 支持 App 配送民宿',
+        lon: 113.252897, lat: 23.126833,
+        area: '荔湾 · 中山七路 / 西门口站',
+        address: '荔湾区中山七路 48–50 号西门口广场 B1 层（地铁 1 号线西门口站旁）',
+        transit: '距 Day 1 晚餐「向群饭店」步行仅 5 分钟！首晚吃完饭可顺步采购打车 8 分钟拉回民宿；或直接在盒马 App 下单约 30 分钟送到民宿小区门口',
+        mustEat: '盒马自营烘焙、大桶饮用水、冰块、鲜切水果、精酿啤酒与酸奶乳品；若买水买酒怕重，直接在「盒马 App」或「朴朴超市小程序」下单即时配送到珠光御景壹号最省力！',
+        tips: 'Day 1 晚向群吃完散步 5 分钟过来逛一圈刚刚好，也是覆盖民宿的盒马线上配送主力仓。',
+        price: '生鲜商超 / 30分送达',
+        tags: ['向群晚饭步行5分', '支持30分钟送民宿', '可搭朴朴小程序']
+      },
+      {
+        id: 'mart-aeon', map: 'gz', day: 'mart', order: '旺', optional: false,
+        name: '永旺超市 AEON（恒宝广场店 2 楼 · 日式生鲜熟食超市）',
+        pinName: '永旺超市 · 恒宝广场店',
+        dpKey: '永旺 恒宝广场',
+        short: '永旺超市(恒宝)',
+        category: '日式生鲜超市',
+        timeSlot: '宝华路北端 · 民宿步行约 14 分钟',
+        lon: 113.241394, lat: 23.117270,
+        area: '荔湾 · 宝华路 133 号（长寿路站上盖）',
+        address: '荔湾区宝华路 133 号恒宝广场 2 楼（地铁 1 号线长寿路站上盖）',
+        transit: '位于宝华路北端，从民宿步行约 14 分钟（在宝华路吃完煲仔饭往北走 4 分钟即达）',
+        mustEat: '老广常逛的大型日式综合食品生鲜超市：进口饮料零食、日式寿司熟食、新鲜水果与日用百货很齐全（晚间熟食区常有折扣）',
+        tips: '逛宝华路或去恒宝稻香喝早茶时就在同一栋楼里，顺手补货很方便。',
+        price: '日式商超',
+        tags: ['宝华路长寿路站上盖', '进口饮料零食多', '日式熟食果切']
+      },
     ];
 
     const TIMELINE = [
@@ -1659,6 +1721,7 @@
     // =========================================================
     const DAY_HEX = {
       home: '#2563eb',
+      mart: '#0891b2',
       d1: '#ea580c',
       d2: '#059669',
       d3: '#2563eb',
@@ -1690,6 +1753,7 @@
       timelineFilter: 'all',
       showRoute: true,
       showOptional: true,
+      showMarts: true,
       showLabels: true,
       selectedId: 'home',
       tileMode: 'street', // 'street' | 'sat'
@@ -1714,6 +1778,9 @@
       'd3-6': 'right',
       'd4-1': 'right',
       'd4-2': 'left',
+      'mart-yonghui': 'left',
+      'mart-hema': 'bottom',
+      'mart-aeon': 'left',
       'sd-1': 'bottom',
       'sd-2': 'left',
       'sd-3': 'top',
@@ -1774,6 +1841,7 @@
         if (s.map !== state.activeMap) return false;
         if (!state.showOptional && s.optional) return false;
         if (s.day === 'home') return true;
+        if (s.day === 'mart') return state.showMarts;
         if (state.activeDay === 'all') return true;
         if (state.activeDay === 'd1' && s.id === 'd1-opt-goose') return true;
         if (state.activeDay === 'd3' && (s.id === 'd3-opt-guangxiao' || s.id === 'd3-opt-dongshan' || s.id === 'd4-1')) return true;
@@ -1795,7 +1863,7 @@
           const meta = DAY_TABS.find(x => x.id === id);
           state.activeDay = id;
           state.activeMap = meta.map;
-          const vis = getVisibleSpots().filter(s => s.day !== 'home');
+          const vis = getVisibleSpots().filter(s => s.day !== 'home' && s.day !== 'mart');
           state.selectedId = vis.length ? vis[0].id : (state.activeMap === 'gz' ? 'home' : 'sd-1');
           renderAll(true);
         });
@@ -1876,7 +1944,7 @@
         const isSel = s.id === state.selectedId;
         const hex = DAY_HEX[s.day] || '#2563eb';
         const pos = LABEL_POS[s.id] || 'right';
-        const pinCls = `custom-pin ${s.day === 'home' ? 'home-pin' : ''} ${s.optional ? 'opt-pin' : ''} ${isSel ? 'selected' : ''}`;
+        const pinCls = `custom-pin ${s.day === 'home' ? 'home-pin' : ''} ${s.day === 'mart' ? 'mart-pin' : ''} ${s.optional ? 'opt-pin' : ''} ${isSel ? 'selected' : ''}`;
         const pinStyle = s.optional
           ? `border-color:${hex}; color:${hex};`
           : `background:${hex};`;
@@ -2244,6 +2312,10 @@
         state.showOptional = true;
         document.getElementById('toggle-optional').checked = true;
       }
+      if (spot.day === 'mart') {
+        state.showMarts = true;
+        document.getElementById('toggle-marts').checked = true;
+      }
       state.selectedId = spot.id;
       renderAll(false);
       document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2287,6 +2359,7 @@
     });
     document.getElementById('toggle-route').addEventListener('change', (e) => { state.showRoute = e.target.checked; renderMap(false); });
     document.getElementById('toggle-optional').addEventListener('change', (e) => { state.showOptional = e.target.checked; renderMap(false); renderList(); });
+    document.getElementById('toggle-marts').addEventListener('change', (e) => { state.showMarts = e.target.checked; renderMap(false); renderList(); });
     document.getElementById('toggle-labels').addEventListener('change', (e) => { state.showLabels = e.target.checked; renderMap(false); });
     document.getElementById('zoom-reset').addEventListener('click', () => fitVisibleBounds());
     document.getElementById('btn-jump-timeline').addEventListener('click', () => document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' }));
