@@ -661,6 +661,81 @@
     .memo-box ul { margin: 6px 0 0; padding-left: 16px; }
     .memo-box li { margin-bottom: 5px; }
 
+    /* 5. Booking & Ticket Action Section */
+    .booking-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .booking-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .booking-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+    .booking-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .booking-item {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+    .booking-item.urgent {
+      border-left: 3.5px solid var(--chart-1);
+    }
+    .booking-item.done {
+      border-color: var(--chart-3);
+      border-left: 3.5px solid var(--chart-3);
+      background: var(--bg);
+    }
+    .booking-item.done .bk-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .bk-badge-urgent {
+      background: rgba(234, 88, 12, 0.12);
+      color: var(--chart-1);
+      border-color: rgba(234, 88, 12, 0.32);
+      font-weight: 600;
+    }
+    .bk-badge-done {
+      background: rgba(5, 150, 105, 0.13);
+      color: var(--chart-3);
+      border-color: rgba(5, 150, 105, 0.35);
+      font-weight: 600;
+    }
+    .no-book-strip {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      border: 1px dashed var(--primary);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -712,7 +787,8 @@
           </div>
           <button id="btn-theme" class="btn" title="切换浅色/深色主题">🌙 深色</button>
           <button id="btn-jump-timeline" class="btn">时间表 ↓</button>
-          <button id="btn-jump-prep" class="btn btn-primary">备忘 ↓</button>
+          <button id="btn-jump-prep" class="btn">备忘 ↓</button>
+          <button id="btn-jump-booking" class="btn btn-primary">预约&车票 ↓</button>
         </div>
       </div>
 
@@ -852,7 +928,7 @@
             <ul class="muted">
               <li><strong style="color:var(--fg)">1.1 晚 · 向群饭店（18:15 全员集合）</strong>：电话 <a href="tel:02081885146" style="color:var(--link)">020-81885146</a> 问能否留台或加座；或让下午先到民宿的队友 <strong style="color:var(--fg)">17:35 先去拿大桌号</strong>（若有 20:00 后晚班落地的队友来不及赶饭点，直接回民宿客厅汇合）。</li>
               <li><strong style="color:var(--fg)">1.2 周六 · 顺德大良</strong>：提前电话确认 <strong style="color:var(--fg)">11:20 顺心顺意（桑拿鸡）</strong>（备选大良百益桑拿鸡 <a href="tel:18029324823" style="color:var(--link)">18029324823</a>）与 <strong style="color:var(--fg)">18:15 丰尔粥食</strong> <a href="tel:075722317288" style="color:var(--link)">0757-22317288</a> 8 人大桌。</li>
-              <li><strong style="color:var(--fg)">1.3 周日 · 顺得来脆肉鲩（✅ 陈家祠上午场已约好，带身份证）</strong>：今晚电话订 <strong style="color:var(--fg)">1.3 晚 18:15 顺得来 8 人桌并预留 7–8 斤脆肉鲩</strong>（要求人齐开位）。</li>
+              <li><strong style="color:var(--fg)">1.3 周日 · 顺得来脆肉鲩（✅ 陈家祠上午场已约好，带身份证）</strong>：今晚电话 <a href="tel:02083315976" style="color:var(--link)">020-83315976</a> 订 <strong style="color:var(--fg)">1.3 晚 18:15 顺得来 8 人桌并预留 7–8 斤脆肉鲩</strong>（要求人齐开位）。</li>
             </ul>
           </div>
           <div class="memo-box">
@@ -875,6 +951,30 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5. Standalone Reservation & Advance Ticket Checklist -->
+    <section id="booking-section" class="card p-4 col" style="gap:14px;">
+      <div class="between" style="padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <div>
+          <h2>提前预约 & 交通购票专表（出发前逐项勾掉）</h2>
+          <p class="text-xs muted" style="margin-top:2px;">把所有需要提前订座的餐厅、需预约的场馆、需提前购买的动车票集中在此；点击按钮可直接拨号、复制或跳转取号（进度本地保存）。</p>
+        </div>
+        <div class="row" style="gap:8px;">
+          <span id="booking-progress" class="badge badge-primary mono">已办 1 / 9</span>
+          <button id="reset-booking" class="btn">重置状态</button>
+        </div>
+      </div>
+
+      <div id="booking-cols" class="booking-cols"></div>
+
+      <div class="no-book-strip">
+        <strong>✅ 无需预约 · 随到随逛随吃清单（放心直冲）：</strong>
+        <span class="muted">
+          <strong style="color:var(--fg)">餐饮小吃</strong>：金穗煲仔饭（D1 午 2人堂食）、永兴烧腊（D1 16:30 现场买）、广州酒家/莲香楼早茶（8:15 头轮直进免约）、金榜欢记牛乳、文明路百花/玫瑰甜品 ｜
+          <strong style="color:var(--fg)">街区古建</strong>：沙面岛、粤海关大钟楼、新华大酒店天桥、东山口洋房群、大佛寺夜景、光孝寺（门口扫码 ¥5 香花券免提前约）、顺德西山庙、顺峰山大牌坊、泮塘五约古村。
+        </span>
       </div>
     </section>
 
@@ -914,7 +1014,7 @@
       { id: 'all', label: '广州全景', map: 'gz', desc: '以哇塞小屋（如意坊）为圆心 · D1 西关→沙面→沿江单向 U 型扫街 + D3 晴天陈家祠/一站式午餐/东山口/脆肉鲩' },
       { id: 'd1', label: 'D1 西关扫街', map: 'gz', desc: '单向 U 型顺滑不折返：1 金穗煲仔饭 → 2 永庆坊&粤剧馆 → 3 沙面岛 → 4 粤海关&新华天桥日落 → 5 北上向群晚饭集合' },
       { id: 'd2', label: 'D2 顺德(铁路)', map: 'sd', desc: '1.2 走 22 号线快线+广珠城际（仅 1 次地铁换乘！）游顺德大良：桑拿鸡 → 金榜双皮奶 → 清晖园斜阳 → 顺峰山落日 → 丰尔毋米粥' },
-      { id: 'd3', label: 'D3 陈家祠·脆肉鲩', map: 'gz', desc: '1.3 晴天由西向东直线（✅陈家祠已约）：陈家祠 → 对面陶陶居一桌午餐 → 下午动漫星城 / 光孝寺+东山口分流 → 18:15 顺得来+大佛寺夜景+糖水' },
+      { id: 'd3', label: 'D3 陈家祠·脆肉鲩', map: 'gz', desc: '1.3 晴天由西向东直线（✅陈家祠已约）：陈家祠 → 对面永利饭店一桌怀旧粤菜点心 → 下午动漫星城 / 光孝寺+东山口分流 → 18:15 顺得来+大佛寺夜景+糖水' },
       { id: 'd4', label: 'D4 早茶返程', map: 'gz', desc: '1.4 自由返程：早起组步行去广州酒家/莲香楼喝早茶买手信，下午航班可顺逛泮塘五约水乡古村（周一不闭馆）后赴机场' },
     ];
 
@@ -1173,24 +1273,23 @@
       },
       {
         id: 'd3-2', map: 'gz', day: 'd3', order: '2', optional: false,
-        name: '陶陶居酒家（陈家祠店 · 8 人一桌一站式茶点粥粉粤菜）',
-        pinName: '陶陶居酒家 · 陈家祠店',
-        dpKey: '陶陶居酒家 陈家祠',
-        short: '陶陶居(一桌搞定午餐)',
-        category: '一站式大桌简餐',
+        name: '永利饭店（陈家祠 40 年米其林街坊老店 · 一桌吃怀旧点心&百花鸡）',
+        pinName: '永利饭店 · 陈家祠店',
+        dpKey: '永利饭店 中山七路',
+        short: '永利饭店(一桌老广味)',
+        category: '米其林怀旧粤菜点心',
         timeSlot: 'Day 3 (1.3) · 11:50 – 13:20 一家店坐大圆桌',
         lon: 113.247423, lat: 23.127550,
         extraPins: [
           { pinName: '雍和酒家 · 西华路街坊粤菜', lon: 113.248450, lat: 23.130850, backup: true },
-          { pinName: '点都德 · 陈家祠店', lon: 113.244250, lat: 23.124850, backup: true },
         ],
-        area: '荔湾 · 中山七路 268 号（陈家祠斜对面）',
-        address: '荔湾区中山七路 268 号 2 号铺（陈家祠站 C 口旁，出景区步行仅 4 分钟；备选老街坊大酒楼：西华路 260 号雍和酒家）',
-        transit: '出陈家祠往东走 220 米即达，吃完下楼直接进陈家祠地铁站坐 1 号线向东分流，省去跑两家街边小铺拼桌的折腾！',
-        mustEat: '8 人舒舒服服围坐一张大圆桌，一家店全点齐：鲜虾拉肠/金沙红米肠、荔湾艇仔粥/生滚及第粥、陶陶居大虾饺、酥皮水牛奶菠萝包、爽口时蔬！（若早上喝过早茶不想吃点心，就去备选「雍和酒家」一桌吃街坊白切鸡+红烧乳鸽+生滚粥捞面）',
-        tips: '💡 逛完陈家祠 11:35 先在大众点评线上取个 8 人大桌号，走过去刚好入座；中午吃七八分饱即可，留胃口给晚上脆肉鲩和文明路热糖水！',
+        area: '荔湾 · 中山七路 268 号（陈家祠站 C 口旁）',
+        address: '荔湾区中山七路 268 号 6 索商业街 1–2 层（陈家祠站 C 口步行 3 分钟，订座电话 19925691498；备选：西华路 260 号雍和酒家 020-81071631）',
+        transit: '出陈家祠往东走 200 米即达，吃完下楼直接进陈家祠地铁站坐 1 号线向东分流，零绕路！',
+        mustEat: '广州本土独一家 40+ 年非连锁街坊老饭堂（深圳吃不到！）！8 人围坐一桌同时解锁：① 古法失传手工名菜「江南百花鸡」（整张脆鸡皮下酿满弹牙鲜虾胶，惊艳必点！）；② 传统手工怀旧茶点与粥粉：怀旧鸭脚扎、蜂巢炸芋角、传统拉肠、生滚靓粥！',
+        tips: '🔥 强烈建议提前拨 19925691498 订 1 月 3 日中午 11:50 的 8 人桌，并顺口问能否预留一份功夫菜「江南百花鸡」！午市 14:00 收市。',
         price: '人均 ¥55–75',
-        tags: ['一家店8人坐一桌', '陈家祠步行4分钟', '粥粉肠粉点心全齐']
+        tags: ['广州独有40年老店', '失传江南百花鸡', '电话19925691498']
       },
       {
         id: 'd3-3', map: 'gz', day: 'd3', order: '3', optional: false,
@@ -1220,7 +1319,7 @@
         lon: 113.256518, lat: 23.129238,
         area: '越秀 · 西门口 / 光孝路 / 六榕路',
         address: '光孝寺：光孝路 109 号（1 号线西门口站 C 口）→ 步行 8 分钟至六榕路 87 号六榕寺花塔',
-        transit: '从陶陶居坐 1 号线 1 站（或步行 10 分钟）即达光孝寺，逛完坐 1 号线 3 站直奔东山口，一路向东零折返！',
+        transit: '从永利饭店坐 1 号线 1 站（或步行 10 分钟）即达光孝寺，逛完坐 1 号线 3 站直奔东山口，一路向东零折返！',
         mustEat: '「未有羊城，先有光孝」！岭南最古老佛寺红墙黄瓦、千年菩提古树光影与袅袅香火；穿老越秀居民巷弄到苏东坡题字的「六榕寺」拍八角九级缤纷花塔，晴天午后人文纪实感极强！',
         tips: '不逛二次元谷子的队友走这条「陈家祠 → 光孝寺 → 东山口」由西向东直线，体验千年古刹与民国洋房的双重碰撞！',
         price: '香花券 ¥5',
@@ -1256,12 +1355,12 @@
           { pinName: '鱼之鱼醉 · 中山脆肉鲩', lon: 113.240960, lat: 23.086799, backup: true },
         ],
         area: '越秀 · 公园前 / 广大一巷',
-        address: '越秀区中山五路广大一巷 31 号（五月花广场后巷，公园前站 E 口步行约 400m）',
+        address: '越秀区中山五路广大一巷 31 号（订座电话 020-83315976，五月花广场后巷，公园前站 E 口步行约 400m）',
         transit: '动漫星城组步行 5 分钟、东山口组 1 号线 3 站回公园前步行 5 分钟即达！全程地铁无惧 1.3 返城晚高峰！',
         mustEat: '整条现劏 7–8 斤中山水库脆肉鲩「一鱼六吃」：泉水灼无骨鱼片（爽脆弹牙封神！）、豉汁蒸鱼腩、煎焗鱼骨腩、韭黄鱼胶、鱼茸粥、葱花捞面',
-        tips: '🔥 今晚（12.31）务必电话订好 1 月 3 日晚 18:15 的 8 人大台并预留 7–8 斤大脆肉鲩！注意遵守店家「人齐开位」，两队 18:05 前在巷口集合完毕。',
+        tips: '🔥 今晚（12.31）务必拨 020-83315976 订好 1 月 3 日晚 18:15 的 8 人大台并预留 7–8 斤大脆肉鲩！注意遵守店家「人齐开位」，两队 18:05 前在巷口集合完毕。',
         price: '人均 ¥85–110',
-        tags: ['1.3晚18:15提前留鱼', '人齐开位准时汇合', '8人一鱼六吃绝配']
+        tags: ['电话020-83315976', '人齐开位准时汇合', '8人一鱼六吃绝配']
       },
       {
         id: 'd3-5', map: 'gz', day: 'd3', order: '5', optional: false,
@@ -1371,12 +1470,12 @@
         ]
       },
       {
-        dayId: 'd3', title: 'Day 3 · 2027.01.03（周日 · 晴到多云 8~16℃）', subtitle: '晴天陈家祠（✅已约）→ 对面陶陶居 8 人一桌搞定午餐 → 下午「动漫星城 vs 光孝寺+东山口」分流 → 18:15 顺得来脆肉鲩 + 大佛寺夜景 + 糖水',
-        badge: '✅ 陈家祠已约(带身份证) · 午餐一店大圆桌不折腾 · 由西向东直线',
+        dayId: 'd3', title: 'Day 3 · 2027.01.03（周日 · 晴到多云 8~16℃）', subtitle: '晴天陈家祠（✅已约）→ 对面 40 年老字号「永利饭店」一桌吃怀旧点心&江南百花鸡 → 下午「动漫星城 vs 光孝寺+东山口」分流 → 18:15 顺得来脆肉鲩',
+        badge: '✅ 陈家祠已约(带身份证) · 米其林街坊老店一桌搞定 · 由西向东直线',
         items: [
           { time: '08:15（可选）', title: '早起小分队：步行去广州酒家 / 莲香楼喝老西关早茶（早晨 8℃ 多穿衣！）', spotId: 'd4-1', transit: '步行 10 分钟', desc: '早起组 8:15 头轮免排队叹一盅两件；懒觉组睡到 9:30，10:00 民宿集合出发（全员检查带好身份证原件！）。' },
-          { time: '10:15 – 11:45', title: '① 陈家祠（✅ 已约妥 1.3 上午场，刷身份证入馆拍晴天屋脊陶塑灰塑）', spotId: 'd3-1', transit: '1号线 2站 / 打车 8 分钟', desc: '周日晴天阳光斜照在三雕二塑连廊上绝美！11:35 快逛完时手机顺手在大众点评取个对面陶陶居 8 人桌号。' },
-          { time: '11:50 – 13:20', title: '② 一站式大圆桌午餐：陶陶居酒家·陈家祠店（或街坊大酒楼「雍和酒家」）', spotId: 'd3-2', transit: '出陈家祠向东走 4 分钟（220m）', desc: '不用跑两家街边小铺拼桌！8 人直接坐一张大圆桌，一家店点齐拉肠、艇仔粥/及第粥、大虾饺、红米肠与清爽粤菜，吃完下楼就是陈家祠地铁站 1 号线！' },
+          { time: '10:15 – 11:45', title: '① 陈家祠（✅ 已约妥 1.3 上午场，刷身份证入馆拍晴天屋脊陶塑灰塑）', spotId: 'd3-1', transit: '1号线 2站 / 打车 8 分钟', desc: '周日晴天阳光斜照在三雕二塑连廊上绝美！逛完过马路走 3 分钟直达午餐老店。' },
+          { time: '11:50 – 13:20', title: '② 一站式大桌午餐：永利饭店·陈家祠店（40 年广州独有老店 · 19925691498）', spotId: 'd3-2', transit: '出陈家祠向东走 3 分钟（200m）', desc: '非连锁本土街坊名店！8 人坐一桌吃失传古法「江南百花鸡」+ 怀旧鸭脚扎、蜂巢炸芋角、传统拉肠与生滚粥（备选西华路街坊大酒楼「雍和酒家」），吃完下楼就是陈家祠站 1 号线！' },
           { time: '13:35 – 17:50', title: '③-A【二次元分流组】公园前「动漫星城」逛谷 / Animate 广州店', spotId: 'd3-3', transit: '1号线向东 2站（5分钟）', desc: '直通公园前地下二次元圣地；1.1–1.3 琶洲萤火虫漫展期间地下人多，逛累可随时上地面人民公园透气，或坐 3 站地铁去东山口汇合喝咖啡。' },
           { time: '13:30 – 17:45', title: '③-B【人文扫街分流组】光孝寺&六榕花塔 → 1 号线 3 站直达「东山口民国红砖洋房群」', spotId: 'd3-opt-dongshan', transit: '向东1站/步10分至光孝寺 → 1号线3站（7分）至东山口', desc: '由西向东一条笔直水平线！先拍千年古刹光孝寺红墙菩提与六榕花塔，再坐 7 分钟地铁去东山口（恤孤院路/培正路/庙前西街）拍晴天斜阳下的红砖洋房与独立咖啡店；17:40 坐 1 号线 3 站准点回公园前！' },
           { time: '18:15 – 20:05', title: '④ 晚餐重头戏：顺得来私厨 · 正宗中山脆肉鲩一鱼六吃（8 人全员汇合）', spotId: 'd3-4', transit: '公园前站步行 5 分钟', desc: '提前电话订 1.3 晚 18:15 八人大桌并预留 7–8 斤脆肉鲩（遵守人齐开位，18:05 巷口集合）：泉水灼鱼片 + 豉汁蒸鱼腩 + 煎焗鱼骨 + 韭黄鱼胶 + 鱼茸粥！' },
@@ -1402,9 +1501,157 @@
       { id: 'm5', name: '明火瓦煲脆锅巴煲仔饭 + 炖汤', where: 'Day 1 (1.1) 午 · 宝华路金穗(2人)', spotId: 'd1-1' },
       { id: 'm6', name: '荔枝木烧鹅 / 永兴脆皮烧鹅斩料', where: 'D2 顺德午餐 或 D1 永兴可选外带', spotId: 'd1-opt-goose' },
       { id: 'm7', name: '老广葱油淋鸡 & 镬气粤菜大桌', where: 'Day 1 (1.1) 晚 · 向群饭店(晚饭集合)', spotId: 'd1-5' },
-      { id: 'm8', name: '广式拉肠 & 艇仔粥/及第粥一桌齐', where: 'Day 3 (1.3) 午 · 陈家祠陶陶居/雍和', spotId: 'd3-2' },
+      { id: 'm8', name: '古法江南百花鸡 & 怀旧手工茶点粥粉', where: 'Day 3 (1.3) 午 · 陈家祠永利饭店', spotId: 'd3-2' },
       { id: 'm9', name: '文明路老字号热糖水（凤凰奶糊）', where: 'Day 3 (1.3) 晚 · 百花/玫瑰甜品', spotId: 'd3-6' },
       { id: 'm10', name: '老西关传统早茶一盅两件 & 手信', where: 'Day 3/4 早 · 广州酒家/莲香楼', spotId: 'd4-1' },
+    ];
+
+    const BOOKING_GROUPS = [
+      {
+        id: 'rest',
+        icon: '🍽️',
+        title: '一、需订座 / 线上取号的餐厅（4 处）',
+        items: [
+          {
+            id: 'bk-shundelai',
+            urgent: true,
+            defaultDone: false,
+            title: '顺得来私厨 · 脆肉鲩（8 人桌 + 留大鱼）',
+            when: 'Day 3（1.3 周日）18:15 晚餐',
+            tag: '🔥 今晚最优先电话订座',
+            how: '直拨门店电话 <strong>020-83315976</strong>，预订 <strong>1 月 3 日 18:15 的 8 人台</strong>，并明确说明<strong>预留一条 7–8 斤中山脆肉鲩做一鱼六吃</strong>！（该店要求人齐开位，18:05 全员到巷口；若满座备选芳村「鱼之鱼醉」大众点评查位）。',
+            actions: [
+              { type: 'tel', label: '📞 拨 020-83315976', tel: '02083315976', primary: true },
+              { type: 'dp', label: '大众点评 ↗', dpKey: '顺得来私厨', map: 'gz' },
+              { type: 'locate', label: '地图定位', spotId: 'd3-4' },
+            ],
+          },
+          {
+            id: 'bk-shunde-meals',
+            urgent: true,
+            defaultDone: false,
+            title: '顺德两顿正餐：顺心顺意桑拿鸡 & 丰尔毋米粥',
+            when: 'Day 2（1.2 周六）11:25 午餐 & 18:15 晚餐',
+            tag: '🔥 提前电话锁 8 人圆桌',
+            how: '① <strong>晚餐 18:15「丰尔粥食（大良总店）」</strong>：直拨 <strong>0757-22317288</strong> 预留 8 人大桌；<br>② <strong>午餐 11:25「顺心顺意·桑拿鸡（清晖园店）」</strong>：在大众点评 App 搜该店点「电话」联系门店留 11:25 大桌或线上取号（备选街坊店「大良百益桑拿鸡」可直拨 <strong>18029324823</strong>）。',
+            actions: [
+              { type: 'tel', label: '📞 拨丰尔 0757-22317288', tel: '075722317288', primary: true },
+              { type: 'dp', label: '点评搜顺心顺意 ↗', dpKey: '顺心顺意 桑拿鸡 大良', map: 'sd' },
+              { type: 'tel', label: '📞 备选百益', tel: '18029324823' },
+              { type: 'locate', label: '地图定位', spotId: 'sd-5' },
+            ],
+          },
+          {
+            id: 'bk-xiangqun',
+            urgent: true,
+            defaultDone: false,
+            title: '向群饭店 · 龙津东路总店（首晚全员集合）',
+            when: 'Day 1（1.1 周五）18:15 晚餐',
+            tag: '电话问留台 / 17:35 现场取号',
+            how: '先拨 <strong>020-81885146</strong> 问元旦晚市能否留 18:15 的 8 人大桌（及晚到队友能否加座）；老字号节假日晚市若不接电话留位，<strong>派下午在民宿休息的 1 位队友 17:35 先晃过去现场拿大桌号</strong>，18:15 全员到齐直接入座！',
+            actions: [
+              { type: 'tel', label: '📞 拨 020-81885146', tel: '02081885146', primary: true },
+              { type: 'dp', label: '大众点评 ↗', dpKey: '向群饭店 龙津东路', map: 'gz' },
+              { type: 'locate', label: '地图定位', spotId: 'd1-5' },
+            ],
+          },
+          {
+            id: 'bk-yongli',
+            urgent: true,
+            defaultDone: false,
+            title: '永利饭店 · 陈家祠店（8 人桌 + 留江南百花鸡）',
+            when: 'Day 3（1.3 周日）11:50 一桌午餐',
+            tag: '电话订座 + 预留功夫百花鸡',
+            how: '广州独一家 40 年米其林街坊老店（午市 08:00–14:00）！提前拨 <strong>19925691498</strong> 预订 <strong>1 月 3 日 11:50 的 8 人大桌</strong>，并顺口问能否<strong>预留招牌失传功夫菜「江南百花鸡」</strong>！（备选西华路老街坊粤菜「雍和酒家」可拨 <strong>020-81071631</strong> 订圆桌）。',
+            actions: [
+              { type: 'tel', label: '📞 拨永利 19925691498', tel: '19925691498', primary: true },
+              { type: 'dp', label: '大众点评 ↗', dpKey: '永利饭店 中山七路', map: 'gz' },
+              { type: 'tel', label: '📞 备选雍和', tel: '02081071631' },
+              { type: 'locate', label: '地图定位', spotId: 'd3-2' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'spot',
+        icon: '🏛️',
+        title: '二、需提前预约 / 购票的场馆（3 处）',
+        items: [
+          {
+            id: 'bk-chenjiaci',
+            urgent: false,
+            defaultDone: true,
+            title: '陈家祠（广东民间工艺博物馆）',
+            when: 'Day 3（1.3 周日）10:15 上午场',
+            tag: '✅ 已约妥 · 必带身份证原件',
+            how: '微信公众号「<strong>广东民间工艺博物馆</strong>」分时段实名购票（¥10/人，<strong>1.3 上午场已约妥</strong>）。<br>⚠️ <strong>最重要提醒</strong>：检票需<strong>刷全员实体身份证原件</strong>过闸，1.3 早上出门前务必互相检查身份证！',
+            actions: [
+              { type: 'copy', label: '复制公众号名', text: '广东民间工艺博物馆' },
+              { type: 'locate', label: '地图定位', spotId: 'd3-1' },
+            ],
+          },
+          {
+            id: 'bk-opera',
+            urgent: false,
+            defaultDone: false,
+            title: '粤剧艺术博物馆（永庆坊岭南水榭园林）',
+            when: 'Day 1（1.1 周五）14:00 下午场（先遣 2 人）',
+            tag: '免费 · 公众号实名预约',
+            how: '微信搜公众号「<strong>粤剧艺术博物馆</strong>」→ 参观预约 → 选 <strong>1 月 1 日下午时段</strong>（免费，元旦假期延开至 21:00；若余票充足现场也可扫码登记，带身份证，首日防小雨神仙园林机位）。',
+            actions: [
+              { type: 'copy', label: '复制公众号名', text: '粤剧艺术博物馆', primary: true },
+              { type: 'locate', label: '地图定位', spotId: 'd1-2' },
+            ],
+          },
+          {
+            id: 'bk-qinghui',
+            urgent: false,
+            defaultDone: false,
+            title: '顺德清晖园博物馆（岭南四大名园）',
+            when: 'Day 2（1.2 周六）14:45 下午场（8 人）',
+            tag: '公众号买电子票免排队',
+            how: '微信搜公众号「<strong>佛山市顺德区清晖园博物馆</strong>」→ 预约购票 → 买 <strong>1 月 2 日下午门票（¥15/人）</strong>，生成电子入园二维码直接刷码进园，省去节假日现场排售票窗口长队。',
+            actions: [
+              { type: 'copy', label: '复制公众号名', text: '佛山市顺德区清晖园博物馆', primary: true },
+              { type: 'locate', label: '地图定位', spotId: 'sd-3' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'ticket',
+        icon: '🚆',
+        title: '三、需提前买的交通票 & 乘车码（2 项）',
+        items: [
+          {
+            id: 'bk-12306',
+            urgent: true,
+            defaultDone: false,
+            title: '1.2 顺德往返 · 广珠城际动车票（8 人往返）',
+            when: 'Day 2（1.2 周六）去程 ~10:55 / 返程 ~20:45',
+            tag: '🔥 今晚在 12306 锁好往返票',
+            how: '收集 8 人身份信息在「<strong>铁路 12306</strong>」App 一次性买齐（二等座 ¥10/程，车程仅 8–9 分钟，刷身份证进站，当日可免费改签 1 次）：<br>• <strong>去程（1.2 上午）</strong>：买 <strong>10:50 – 11:15「广州南 → 顺德」</strong>（10:15 如意坊坐 11 号线 2 站到芳村 → 换 22 号线快线 17 分钟抵广州南站正好衔接）；<br>• <strong>返程（1.2 晚上）</strong>：买 <strong>20:40 – 21:25「顺德 → 广州南」</strong>（晚班城际车次少易售罄，返程票最关键！）。',
+            actions: [
+              { type: 'copy', label: '复制：广州南 → 顺德', text: '广州南 顺德', primary: true },
+              { type: 'copy', label: '复制：顺德 → 广州南', text: '顺德 广州南' },
+              { type: 'locate', label: '看顺德站位置', spotId: 'sd-5' },
+            ],
+          },
+          {
+            id: 'bk-metro-checkin',
+            urgent: false,
+            defaultDone: false,
+            title: '广佛地铁一码通 + 往返航班值机 & 民宿密码',
+            when: '出发前 5 分钟群内统一备齐',
+            tag: '地铁免买票 · 一码通刷广佛',
+            how: '① <strong>广佛地铁无需买实体票</strong>：全员在微信或支付宝搜「<strong>广州地铁乘车码</strong>」开通，即可一码通刷广州地铁（1/6/11/22号线）与佛山地铁（3号线）；<br>② <strong>航班值机 & 航站楼核对</strong>：核对 1.1 / 1.4 各自航班在<strong>白云 T2 还是 T3</strong>（原 T1 已关闭）并提前选座；<br>③ <strong>民宿自助入住</strong>：向房东拿誉江路入口定位与密码锁说明，转发到 8 人大群。',
+            actions: [
+              { type: 'copy', label: '复制：广州地铁乘车码', text: '广州地铁乘车码', primary: true },
+              { type: 'locate', label: '民宿定位', spotId: 'home' },
+            ],
+          },
+        ],
+      },
     ];
 
     // =========================================================
@@ -1424,6 +1671,17 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
       if (Array.isArray(raw)) doneSet = new Set(raw);
+    } catch (_) {}
+
+    const BOOK_STORE_KEY = 'gz_ny2027_bookings_v1';
+    const DEFAULT_BOOKED = BOOKING_GROUPS.flatMap(g => g.items).filter(i => i.defaultDone).map(i => i.id);
+    let bookedSet = new Set(DEFAULT_BOOKED);
+    try {
+      const rawBk = localStorage.getItem(BOOK_STORE_KEY);
+      if (rawBk !== null) {
+        const parsed = JSON.parse(rawBk);
+        if (Array.isArray(parsed)) bookedSet = new Set(parsed);
+      }
     } catch (_) {}
 
     let state = {
@@ -1895,6 +2153,88 @@
       });
     }
 
+    function renderBookings() {
+      const allItems = BOOKING_GROUPS.flatMap(g => g.items);
+      const doneCount = allItems.filter(i => bookedSet.has(i.id)).length;
+      const progEl = document.getElementById('booking-progress');
+      if (progEl) progEl.textContent = `已办 ${doneCount} / ${allItems.length}`;
+
+      const colsEl = document.getElementById('booking-cols');
+      if (!colsEl) return;
+
+      colsEl.innerHTML = BOOKING_GROUPS.map(group => {
+        const gDone = group.items.filter(i => bookedSet.has(i.id)).length;
+        return `
+          <div class="booking-col">
+            <div class="booking-col-head">
+              <span>${group.icon} ${group.title}</span>
+              <span class="text-xs mono muted">${gDone}/${group.items.length}</span>
+            </div>
+            ${group.items.map(item => {
+              const isDone = bookedSet.has(item.id);
+              const badgeCls = isDone ? 'bk-badge-done' : (item.urgent ? 'bk-badge-urgent' : '');
+              const badgeText = isDone ? '✅ 已办妥' : item.tag;
+              const btnsHtml = item.actions.map(act => {
+                const pCls = act.primary && !isDone ? ' btn-primary' : '';
+                if (act.type === 'tel') {
+                  return `<a href="tel:${act.tel}" class="btn${pCls}">${act.label}</a>`;
+                }
+                if (act.type === 'copy') {
+                  return `<button type="button" data-bk-copy="${act.text}" class="btn${pCls}">${act.label}</button>`;
+                }
+                if (act.type === 'locate') {
+                  return `<button type="button" data-bk-locate="${act.spotId}" class="btn">${act.label} ↑</button>`;
+                }
+                if (act.type === 'dp') {
+                  const dp = getDianpingAction({ dpKey: act.dpKey, short: act.dpKey, map: act.map });
+                  if (dp.isMobile && !dp.isWeChat) {
+                    return `<a href="${dp.schemeUrl}" data-bk-copy="${dp.kw}" class="btn${pCls}">${act.label}</a>`;
+                  }
+                  if (dp.isWeChat) {
+                    return `<button type="button" data-bk-copy="${dp.kw}" class="btn${pCls}">复制店名去点评</button>`;
+                  }
+                  return `<a href="${dp.pcUrl}" target="_blank" rel="noopener noreferrer" data-bk-copy="${dp.kw}" class="btn${pCls}">${act.label}</a>`;
+                }
+                return '';
+              }).join('');
+
+              return `
+                <div class="booking-item ${item.urgent ? 'urgent' : ''} ${isDone ? 'done' : ''}">
+                  <div class="between" style="align-items:flex-start; gap:6px;">
+                    <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; flex:1; min-width:0;">
+                      <input type="checkbox" data-bkid="${item.id}" ${isDone ? 'checked' : ''} style="margin-top:3px; flex-shrink:0;" />
+                      <div style="min-width:0;">
+                        <div class="text-sm bk-title" style="font-weight:700; line-height:1.35;">${item.title}</div>
+                        <div class="text-xs muted" style="margin-top:2px;">${item.when}</div>
+                      </div>
+                    </label>
+                    <span class="badge ${badgeCls}" style="flex-shrink:0;">${badgeText}</span>
+                  </div>
+                  <div class="text-xs muted" style="line-height:1.55; padding-left:22px;">${item.how}</div>
+                  <div class="row" style="gap:6px; padding-left:22px; padding-top:2px;">
+                    ${btnsHtml}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }).join('');
+
+      colsEl.querySelectorAll('input[data-bkid]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) bookedSet.add(cb.dataset.bkid);
+          else bookedSet.delete(cb.dataset.bkid);
+          try { localStorage.setItem(BOOK_STORE_KEY, JSON.stringify([...bookedSet])); } catch (_) {}
+          renderBookings();
+        });
+      });
+      colsEl.querySelectorAll('[data-bk-copy]').forEach(el => {
+        el.addEventListener('click', () => copyText(el.dataset.bkCopy));
+      });
+      colsEl.querySelectorAll('button[data-bk-locate]').forEach(btn => {
+        btn.addEventListener('click', () => locateSpot(btn.dataset.bkLocate));
+      });
+    }
+
     function locateSpot(spotId) {
       const spot = SPOTS.find(s => s.id === spotId);
       if (!spot) return;
@@ -1916,7 +2256,7 @@
     }
 
     function renderAll(shouldFit = false) {
-      renderControls(); renderMap(shouldFit); renderDetail(); renderList(); renderTimeline(); renderChecklist();
+      renderControls(); renderMap(shouldFit); renderDetail(); renderList(); renderTimeline(); renderChecklist(); renderBookings();
     }
 
     // =========================================================
@@ -1951,11 +2291,18 @@
     document.getElementById('zoom-reset').addEventListener('click', () => fitVisibleBounds());
     document.getElementById('btn-jump-timeline').addEventListener('click', () => document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('btn-jump-prep').addEventListener('click', () => document.getElementById('prep-section').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('btn-jump-booking').addEventListener('click', () => document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('reset-check').addEventListener('click', () => {
       doneSet.clear();
       try { localStorage.removeItem(STORE_KEY); } catch (_) {}
       renderChecklist();
       showToast('已重置打卡清单');
+    });
+    document.getElementById('reset-booking').addEventListener('click', () => {
+      bookedSet = new Set(DEFAULT_BOOKED);
+      try { localStorage.removeItem(BOOK_STORE_KEY); } catch (_) {}
+      renderBookings();
+      showToast('已重置预约&购票状态（保留陈家祠已约）');
     });
 
     window.addEventListener('resize', () => map.invalidateSize());
